@@ -1,0 +1,61 @@
+# Mapa Cordlang ↔ React
+
+use ../components/CodeSample
+
+col gap=24 max-w=720
+  h1 "Mapa React" size=2xl bold
+  p "Cordlang no es un subset de JSX: es una capa compacta que se compila a React (hooks, JSX, React Router)." muted
+
+  col gap=12
+    h2 "Componentes" size=xl bold
+    p "function Card({ title }) → def Card + props title, o archivo Card.cord"
+    p "Composición con children → anidar bajo el tag PascalCase + slot en el hijo"
+    p "Fragment → fragment o varios roots en el body"
+    p "key en listas → for x in xs key=x.id"
+    CodeSample
+      p "props title=\"\""
+      p "col p=16"
+      p "  h3 \"#{title}\" bold"
+      p "  slot"
+
+  col gap=12
+    h2 "Estado y hooks" size=xl bold
+    p "useState → state n=0 + setN(…)"
+    p "useMemo / derivado → computed y = expr"
+    p "useEffect → effect"
+    p "useRef → ref el"
+    p "useContext → ctx t = Theme + context/provide"
+    p "useParams → params id"
+    p "useActionState (forms) → action form = fn pending=p"
+    p "No escribas useState ni JSX dentro de .cord." muted
+
+  col gap=12
+    h2 "Eventos y forms" size=xl bold
+    p "onClick={…} → @click=…"
+    p "value + onChange controlado → bind=field"
+    p "className= → attrs de estilo Cord (variant, size, color, gap, p, …)"
+
+  col gap=12
+    h2 "Router" size=xl bold
+    p "Route path element → route /path => pages/Page"
+    p "Layout routes / Outlet → layout + slot"
+    p "Link to → link \"Texto\" to=/path"
+    CodeSample
+      p "use layouts/docs"
+      p "route / => pages/HomePage"
+      p "route /react => pages/ReactMapaPage"
+
+  col gap=12
+    h2 "Datos" size=xl bold
+    p "fetch + useEffect manual → fetch data = \"/api/….json\" con flags Loading/Error"
+    p "Assets estáticos → public/ (Vite sirve en la raíz)"
+
+  col gap=12
+    h2 "Qué no asumir" size=xl bold
+    p "Hoy el backend es SPA (Vite + React Router), no Next.js RSC ni file routing de frameworks meta."
+    p "No edites dist/react como fuente de verdad: se regenera."
+
+  row gap=8
+    link "Para IA" to=/ia
+    link "Guía" to=/guia
+    link "Inicio" to=/

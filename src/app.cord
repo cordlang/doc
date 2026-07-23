@@ -14,3 +14,4 @@ route /instalacion => pages/InstalacionPage
 route /guia => pages/GuiaPage
 route /cheatsheet => pages/CheatsheetPage
 route /ejemplos => pages/EjemplosPage
+route /react => pages/ReactMapaPage
