@@ -2,18 +2,18 @@
 
 use ../components/CodeSample
 
-col gap=24 max-w=720
+col gap=16 max-w=720
   h1 "Ejemplos" size=2xl bold
-  p "Catálogo orientativo del repositorio del compilador (cordlang). No se duplica aquí el código fuente." muted
+  p "Catálogo orientativo del repositorio del compilador (cordlang). No se duplica aquí el código fuente."
 
-  col gap=12
+  col gap=8
     h2 "Cómo compilar un ejemplo" size=xl bold
     CodeSample
       p "cordlang compile examples/counter.cord --backend react"
       p "cordlang compile examples/counter.cord --backend svelte"
       p "cordlang compile examples/counter.cord --ir"
 
-  col gap=12
+  col gap=8
     h2 "Archivos sueltos (examples/)" size=xl bold
     p "counter.cord — def, state, props, botones, interpolacion"
     p "interp.cord — casos límite de interpolación"
@@ -28,7 +28,7 @@ col gap=24 max-w=720
     p "svelte_ctx_params.cord — contexto + params :id"
     p "public/api/products.json — JSON estático para demos de fetch"
 
-  col gap=12
+  col gap=8
     h2 "Demo multi-archivo (my-app/)" size=xl bold
     p "src/app.cord — theme + routes"
     p "src/layouts/default.cord — shell + slot"
@@ -42,9 +42,9 @@ col gap=24 max-w=720
       p "../cordlang symbols"
       p "../cordlang goto Counter"
 
-  col gap=12
+  col gap=8
     h2 "Fixtures golden (tests/fixtures/)" size=xl bold
-    p "Usados por CI para snapshots de codegen: basic_counter, if_for, interp, routes_simple, nested_routes, react_phase_d, svelte_phase_e, unknown_comp (debe fallar en check)." muted
+    p "Usados por CI para snapshots de codegen: basic_counter, if_for, interp, routes_simple, nested_routes, react_phase_d, svelte_phase_e, unknown_comp (debe fallar en check)."
 
   row gap=8
     link "Mapa React" to=/react

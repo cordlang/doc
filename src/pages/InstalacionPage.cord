@@ -2,17 +2,17 @@
 
 use ../components/CodeSample
 
-col gap=24 max-w=720
+col gap=16 max-w=720
   h1 "Instalación" size=2xl bold
-  p "Cómo construir el CLI y arrancar un proyecto Cordlang." muted
+  p "Cómo construir el CLI y arrancar un proyecto Cordlang."
 
-  col gap=12
+  col gap=8
     h2 "Requisitos" size=xl bold
     p "gcc (o MinGW en Windows) para compilar el compilador."
     p "Node.js + npm solo si usas cordlang run react o cordlang run svelte."
     p "En Linux/macOS: make o CMake. En Windows: build.bat."
 
-  col gap=12
+  col gap=8
     h2 "Compilar el CLI" size=xl bold
     p "Desde el repositorio del compilador (cordlang):"
     CodeSample title="Linux / macOS"
@@ -22,14 +22,14 @@ col gap=24 max-w=720
       p "build.bat"
     p "Obtienes el binario cordlang (o cordlang.exe)." muted
 
-  col gap=12
+  col gap=8
     h2 "Crear un proyecto" size=xl bold
     CodeSample
       p "cordlang init my-app"
       p "cd my-app"
-    p "Genera cordlang.json, src/app.cord, layouts, pages y public/." muted
+    p "Genera cordlang.json, src/app.cord, layouts, pages y public/."
 
-  col gap=12
+  col gap=8
     h2 "Comandos útiles" size=xl bold
     CodeSample
       p "cordlang run                 # preview HTML nativo (sin Node)"
@@ -41,7 +41,7 @@ col gap=24 max-w=720
       p "cordlang fmt                 # formatear .cord"
       p "cordlang symbols             # listar componentes y rutas"
 
-  col gap=12
+  col gap=8
     h2 "Este sitio de docs" size=xl bold
     p "Desde el directorio doc/ del workspace, apuntando al binario local:"
     CodeSample

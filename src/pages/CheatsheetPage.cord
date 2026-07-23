@@ -2,12 +2,12 @@
 
 use ../components/CodeSample
 
-col gap=24 max-w=720
+col gap=16 max-w=720
   h1 "Cheatsheet" size=2xl bold
-  p "Referencia de una pantalla. Detalle en la Guía." muted
+  p "Referencia de una pantalla. Detalle en la Guía."
   p "Nota: ＃{expr} en estos ejemplos = interpolación; en .cord real usa # ASCII." muted
 
-  col gap=12
+  col gap=8
     h2 "Esqueleto" size=xl bold
     CodeSample
       p "def Name"
@@ -17,7 +17,7 @@ col gap=24 max-w=720
       p "    h1 ＃{title} bold"
       p "    btn + @click=setN(n + 1)"
 
-  col gap=12
+  col gap=8
     h2 "Declaraciones" size=xl bold
     p "state x=0 — estado (React useState / Svelte $state) + setX"
     p "props a= — props con default"
@@ -32,7 +32,7 @@ col gap=24 max-w=720
     p "lazy X = path — carga diferida"
     p "store n = 0 — solo Svelte writable"
 
-  col gap=12
+  col gap=8
     h2 "UI" size=xl bold
     p "col row stack grid — layouts flex/grid"
     p "btn link input h1..p — primitivos"
@@ -45,7 +45,7 @@ col gap=24 max-w=720
     p "slot — outlet / children"
     p "color=primary — token de theme"
 
-  col gap=12
+  col gap=8
     h2 "Cableado de app" size=xl bold
     CodeSample
       p "theme app"
@@ -54,7 +54,7 @@ col gap=24 max-w=720
       p "route / => pages/HomePage"
       p "route /p/:id => pages/ProductPage"
 
-  col gap=12
+  col gap=8
     h2 "CLI" size=xl bold
     CodeSample
       p "run | run react|svelte [--check] [--watch]"

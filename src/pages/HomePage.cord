@@ -1,24 +1,24 @@
 # Home — qué es Cordlang y por dónde empezar
 
-col gap=24 max-w=720
+col gap=16 max-w=720
   h1 "Documentación de Cordlang" size=2xl bold
-  p "Lenguaje intermedio compacto para UI: escribes archivos .cord una vez y el compilador genera React, Svelte 5 o un preview HTML nativo." muted
-  col gap=12
+  p "Lenguaje intermedio compacto para UI: escribes archivos .cord una vez y el compilador genera React, Svelte 5 o un preview HTML nativo."
+  col gap=8
     h2 "Por qué existe" size=xl bold
     p "Menos boilerplate que JSX, pensado también para que los modelos de lenguaje describan interfaces con menos tokens, sin dejar de producir apps reales."
-  col gap=12
+  col gap=8
     h2 "Empezar" size=xl bold
     p "Este propio sitio está escrito en Cordlang. Sigue estos pasos:"
-    row gap=8
+    row gap=12
       link "Instalación" to=/instalacion
       link "Guía práctica" to=/guia
       link "Cheatsheet" to=/cheatsheet
   col gap=8
     h2 "Secciones" size=xl bold
-    p "Instalación — build del CLI y primeros comandos" muted
-    p "Guía — sintaxis, estado, rutas y datos" muted
-    p "Cheatsheet — referencia rápida" muted
-    p "Ejemplos — catálogo del repo del compilador" muted
-    p "Mapa React — equivalencias Cordlang ↔ React" muted
-    p "Para IA — contrato do/don't para modelos" muted
-    p "Roadmap — estado actual y próximos pasos" muted
+    p "Instalación — build del CLI y primeros comandos"
+    p "Guía — sintaxis, estado, rutas y datos"
+    p "Cheatsheet — referencia rápida"
+    p "Ejemplos — catálogo del repo del compilador"
+    p "Mapa React — equivalencias Cordlang ↔ React"
+    p "Para IA — contrato do/don't para modelos"
+    p "Roadmap — estado actual y próximos pasos"

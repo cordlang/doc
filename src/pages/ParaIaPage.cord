@@ -2,18 +2,18 @@
 
 use ../components/CodeSample
 
-col gap=24 max-w=720
+col gap=16 max-w=720
   h1 "Para IA" size=2xl bold
-  p "Cordlang está pensado para que los modelos escriban menos UI y un compilador real la expanda a React o Svelte." muted
+  p "Cordlang está pensado para que los modelos escriban menos UI y un compilador real la expanda a React o Svelte."
 
-  col gap=12
+  col gap=8
     h2 "Misión" size=xl bold
     p "1. Preferir archivos .cord, no JSX/Svelte/HTML crudo (salvo que pidan solo un backend)."
     p "2. Mantener fuentes densas y válidas para el compilador."
     p "3. Apps multi-página: app.cord + pages/ + components/ + layouts/."
     p "4. Pensar en React y Svelte a la vez cuando sea posible (mismo .cord)."
 
-  col gap=12
+  col gap=8
     h2 "Hacer" size=xl bold
     p "Indentación para jerarquía bajo col / row"
     p "state / props / computed — no useState en la fuente"
@@ -30,7 +30,7 @@ col gap=24 max-w=720
     p "cordlang check después de editar (si hay CLI)"
     p "Apuntar a cordlang run react|svelte para apps reales"
 
-  col gap=12
+  col gap=8
     h2 "No hacer" size=xl bold
     p "Emitir JSX/TSX grande como fuente principal"
     p "Inventar keywords que no estén en la docs"
@@ -42,7 +42,7 @@ col gap=24 max-w=720
     p "Editar a mano dist/** como verdad"
     p "Afirmar features de roadmap como hechos (Kit/Next, LSP completo, …)"
 
-  col gap=12
+  col gap=8
     h2 "Patrón mínimo" size=xl bold
     CodeSample
       p "def Counter"
@@ -55,7 +55,7 @@ col gap=24 max-w=720
       p "      btn - @click=setCount(count - 1) variant=outline"
       p "      btn + @click=setCount(count + 1) variant=primary"
 
-  col gap=12
+  col gap=8
     h2 "Recursos en el repo compilador" size=xl bold
     p "docs/AI.md — contrato do/don't"
     p "AGENTS.md — brief para agentes de código"
