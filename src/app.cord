@@ -1,0 +1,6 @@
+# Entry: layout + routes (pages/components are separate files)
+
+use layouts/default
+
+route / => pages/HomePage
+route /about => pages/AboutPage

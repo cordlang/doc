@@ -1,0 +1,6 @@
+col gap=16 max-w=640
+  h1 "Welcome" size=2xl bold
+  p "Edit pages and components — app.cord only wires routes." muted
+  row gap=8
+    link "About" to=/about
+    btn "Primary" variant=primary
