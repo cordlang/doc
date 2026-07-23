@@ -1,6 +1,6 @@
 # Sidebar navigation for the docs shell
 
-col gap=8
+col gap=12
   p "Documentación" size=sm bold muted
   link "Inicio" to=/
   link "Instalación" to=/instalacion

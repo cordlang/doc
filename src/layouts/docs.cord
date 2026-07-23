@@ -4,11 +4,11 @@ use ../components/DocNav
 
 layout docs
   header sticky bg=white shadow=sm
-    row between center p=16
+    row between p=16
       h1 "Cordlang" size=xl bold color=primary
       p "Documentación en español" muted size=sm
   row
-    aside w=240 p=16 bg=gray-50
+    aside sticky w=240 p=16 bg=gray-50
       DocNav
     main p=24
       slot
