@@ -10,3 +10,4 @@ theme docs
 use layouts/docs
 
 route / => pages/HomePage
+route /instalacion => pages/InstalacionPage

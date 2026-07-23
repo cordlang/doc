@@ -1,0 +1,52 @@
+# Instalación y primeros comandos
+
+use ../components/CodeSample
+
+col gap=24 max-w=720
+  h1 "Instalación" size=2xl bold
+  p "Cómo construir el CLI y arrancar un proyecto Cordlang." muted
+
+  col gap=12
+    h2 "Requisitos" size=xl bold
+    p "gcc (o MinGW en Windows) para compilar el compilador."
+    p "Node.js + npm solo si usas cordlang run react o cordlang run svelte."
+    p "En Linux/macOS: make o CMake. En Windows: build.bat."
+
+  col gap=12
+    h2 "Compilar el CLI" size=xl bold
+    p "Desde el repositorio del compilador (cordlang):"
+    CodeSample title="Linux / macOS"
+      p "make"
+      p "# o: cmake -B build && cmake --build build"
+    CodeSample title="Windows"
+      p "build.bat"
+    p "Obtienes el binario cordlang (o cordlang.exe)." muted
+
+  col gap=12
+    h2 "Crear un proyecto" size=xl bold
+    CodeSample
+      p "cordlang init my-app"
+      p "cd my-app"
+    p "Genera cordlang.json, src/app.cord, layouts, pages y public/." muted
+
+  col gap=12
+    h2 "Comandos útiles" size=xl bold
+    CodeSample
+      p "cordlang run                 # preview HTML nativo (sin Node)"
+      p "cordlang run react           # genera dist/react (Vite + React)"
+      p "cordlang run svelte          # genera dist/svelte"
+      p "cordlang run react --check   # npm install si hace falta + vite build"
+      p "cordlang run react --watch   # recompila al cambiar .cord"
+      p "cordlang check               # diagnósticos semánticos"
+      p "cordlang fmt                 # formatear .cord"
+      p "cordlang symbols             # listar componentes y rutas"
+
+  col gap=12
+    h2 "Este sitio de docs" size=xl bold
+    p "Desde el directorio doc/ del workspace, apuntando al binario local:"
+    CodeSample
+      p "../cordlang/cordlang check"
+      p "../cordlang/cordlang run react"
+    row gap=8
+      link "Siguiente: Guía" to=/guia
+      link "Volver al inicio" to=/
