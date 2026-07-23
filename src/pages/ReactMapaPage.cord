@@ -13,14 +13,14 @@ col gap=24 max-w=720
     p "Fragment → fragment o varios roots en el body"
     p "key en listas → for x in xs key=x.id"
     CodeSample
-      p "props title=\"\""
+      p "props title="
       p "col p=16"
-      p "  h3 \"#{title}\" bold"
+      p "  h3 ＃{title} bold"
       p "  slot"
 
   col gap=12
     h2 "Estado y hooks" size=xl bold
-    p "useState → state n=0 + setN(…)"
+    p "useState → state n=0 + setN(...)"
     p "useMemo / derivado → computed y = expr"
     p "useEffect → effect"
     p "useRef → ref el"
@@ -31,9 +31,9 @@ col gap=24 max-w=720
 
   col gap=12
     h2 "Eventos y forms" size=xl bold
-    p "onClick={…} → @click=…"
+    p "onClick=... → @click=..."
     p "value + onChange controlado → bind=field"
-    p "className= → attrs de estilo Cord (variant, size, color, gap, p, …)"
+    p "className= → attrs de estilo Cord (variant, size, color, gap, p, ...)"
 
   col gap=12
     h2 "Router" size=xl bold
@@ -47,7 +47,7 @@ col gap=24 max-w=720
 
   col gap=12
     h2 "Datos" size=xl bold
-    p "fetch + useEffect manual → fetch data = \"/api/….json\" con flags Loading/Error"
+    p "fetch + useEffect manual → fetch data = /api/x.json con flags Loading/Error"
     p "Assets estáticos → public/ (Vite sirve en la raíz)"
 
   col gap=12

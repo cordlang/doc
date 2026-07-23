@@ -16,3 +16,4 @@ route /cheatsheet => pages/CheatsheetPage
 route /ejemplos => pages/EjemplosPage
 route /react => pages/ReactMapaPage
 route /ia => pages/ParaIaPage
+route /roadmap => pages/RoadmapPage

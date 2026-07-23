@@ -17,7 +17,7 @@ col gap=24 max-w=720
     h2 "Hacer" size=xl bold
     p "Indentación para jerarquía bajo col / row"
     p "state / props / computed — no useState en la fuente"
-    p "#{expr} para texto — nunca {count} como sintaxis Cord"
+    p "＃{expr} para texto (en .cord real: # ASCII) — nunca {count} como sintaxis Cord"
     p "@event=handler — no onClick="
     p "setX para actualizar estado"
     p "if / for … key= — no && ni .map en .cord"
@@ -47,13 +47,13 @@ col gap=24 max-w=720
     CodeSample
       p "def Counter"
       p "  state count=0"
-      p "  props label=\"Counter\""
+      p "  props label=Counter"
       p "  col gap=16 p=24 center"
-      p "    h1 \"#{label}\" size=2xl bold"
-      p "    span \"#{count}\" size=4xl bold"
+      p "    h1 ＃{label} size=2xl bold"
+      p "    span ＃{count} size=4xl bold"
       p "    row gap=8"
-      p "      btn \"-\" @click=setCount(count - 1) variant=outline"
-      p "      btn \"+\" @click=setCount(count + 1) variant=primary"
+      p "      btn - @click=setCount(count - 1) variant=outline"
+      p "      btn + @click=setCount(count + 1) variant=primary"
 
   col gap=12
     h2 "Recursos en el repo compilador" size=xl bold

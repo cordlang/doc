@@ -5,42 +5,43 @@ use ../components/CodeSample
 col gap=24 max-w=720
   h1 "Cheatsheet" size=2xl bold
   p "Referencia de una pantalla. Detalle en la Guía." muted
+  p "Nota: ＃{expr} en estos ejemplos = interpolación; en .cord real usa # ASCII." muted
 
   col gap=12
     h2 "Esqueleto" size=xl bold
     CodeSample
       p "def Name"
       p "  state n=0"
-      p "  props title=\"\""
+      p "  props title="
       p "  col gap=16 p=24"
-      p "    h1 \"#{title}\" bold"
-      p "    btn \"+\" @click=setN(n + 1)"
+      p "    h1 ＃{title} bold"
+      p "    btn + @click=setN(n + 1)"
 
   col gap=12
     h2 "Declaraciones" size=xl bold
     p "state x=0 — estado (React useState / Svelte $state) + setX"
-    p "props a=\"\" — props con default"
+    p "props a= — props con default"
     p "computed y = x*2 — derivado (useMemo / $derived)"
     p "effect / layoutEffect — efectos"
     p "ref el — referencia al DOM"
     p "ctx t = Theme — leer contexto"
-    p "context Theme = \"light\" + provide Theme value=t — crear/proveer"
+    p "context Theme = light + provide Theme value=t — crear/proveer"
     p "params id — parámetro de ruta"
     p "action form = fn pending=p — action de formulario"
-    p "fetch data = \"/api/x.json\" — carga JSON"
+    p "fetch data = /api/x.json — carga JSON"
     p "lazy X = path — carga diferida"
     p "store n = 0 — solo Svelte writable"
 
   col gap=12
     h2 "UI" size=xl bold
     p "col row stack grid — layouts flex/grid"
-    p "btn link input h1…p — primitivos"
-    p "@click=… — eventos"
+    p "btn link input h1..p — primitivos"
+    p "@click=... — eventos"
     p "bind=email — two-way en inputs"
     p "if cond / else — condicionales"
     p "for x in xs key=x.id — listas"
-    p "#{expr} — interpolación (no {expr})"
-    p "link \"Hi\" to=/path — enlace de router"
+    p "＃{expr} — interpolación (no {expr} solo)"
+    p "link Hi to=/path — enlace de router"
     p "slot — outlet / children"
     p "color=primary — token de theme"
 
@@ -48,7 +49,7 @@ col gap=24 max-w=720
     h2 "Cableado de app" size=xl bold
     CodeSample
       p "theme app"
-      p "  primary: \"#0f766e\""
+      p "  primary: #0f766e"
       p "use layouts/default"
       p "route / => pages/HomePage"
       p "route /p/:id => pages/ProductPage"
