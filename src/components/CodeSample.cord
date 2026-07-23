@@ -5,5 +5,5 @@ props title=""
 col gap=8
   if title
     p "#{title}" bold size=sm
-  col gap=2 p=16 bg=gray-100 rounded=8
+  col gap=2 p=16 bg=gray-100 rounded=8 border font-mono
     slot

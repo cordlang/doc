@@ -18,7 +18,7 @@ col gap=16 max-w=720
     p "Componentes def / body-only por archivo"
     p "props / state / computed"
     p "if / else / for + key="
-    p "Interpolación ＃{expr}"
+    p "Interpolación \#{expr}"
     p "Módulos use / import / rutas por path"
     p "layout + slot"
     p "route (SPA)"
@@ -37,6 +37,7 @@ col gap=16 max-w=720
 
   col gap=8
     h2 "Próximos frentes (alto nivel)" size=xl bold
+    p "Mapa Svelte dedicado — pendiente (hoy el foco del sitio es React)"
     p "Paridad de features entre backends"
     p "Más targets (Vue, Solid, meta-frameworks con cuidado)"
     p "Mejor DX / LSP incremental"

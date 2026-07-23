@@ -65,3 +65,11 @@ cd dist/react
 npm install   # si aún no
 npm run dev
 ```
+
+## Trampas del lenguaje (al editar docs)
+
+- **Interpolación:** `#{expr}` se evalúa. Para mostrar la sintaxis en ejemplos usa `\#{expr}`.
+- **Comillas en strings:** `"say \"hi\""` ya funciona (lexer unescape). Prefiere ejemplos sin comillas anidadas cuando se pueda.
+- **Nombres con punto:** `"build.bat"` es texto literal (no expresión JS).
+- **`slot`:** en layouts → outlet de router; en componentes (`CodeSample`) → `children`.
+- **No edites `dist/`** como fuente de verdad.

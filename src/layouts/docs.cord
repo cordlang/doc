@@ -5,12 +5,12 @@ use ../components/DocNav
 layout docs
   header sticky bg=white shadow=sm
     row between p=16
-      h1 "Cordlang" size=xl bold color=primary
+      link "Cordlang" to=/
       p "Documentación en español" size=sm muted
   row
-    aside sticky w=240 p=16 bg=gray-100 h=screen
+    aside sticky w=240 p=16 bg=gray-100 min-h=screen
       DocNav
-    main p=24
+    main p=24 flex-1
       slot
   footer center p=16
     p "Sitio generado con Cordlang → React" size=sm muted

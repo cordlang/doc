@@ -15,7 +15,7 @@ col gap=16 max-w=720
     CodeSample
       p "props title="
       p "col p=16"
-      p "  h3 ＃{title} bold"
+      p "  h3 \#{title} bold"
       p "  slot"
 
   col gap=8
@@ -39,7 +39,7 @@ col gap=16 max-w=720
     h2 "Router" size=xl bold
     p "Route path element → route /path => pages/Page"
     p "Layout routes / Outlet → layout + slot"
-    p "Link to → link \"Texto\" to=/path"
+    p "Link to → link Texto to=/path"
     CodeSample
       p "use layouts/docs"
       p "route / => pages/HomePage"

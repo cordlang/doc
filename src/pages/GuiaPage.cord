@@ -5,7 +5,7 @@ use ../components/CodeSample
 col gap=16 max-w=720
   h1 "Guía práctica" size=2xl bold
   p "Sintaxis, componentes, estado, rutas y datos. Ejemplos listos para copiar."
-  p "Nota: en bloques de ejemplo, ＃{expr} muestra la interpolación; en .cord real usa # ASCII." muted
+  p "Nota: en bloques de ejemplo, \#{expr} muestra la interpolación; en .cord real usa # ASCII." muted
 
   col gap=8
     h2 "Forma del proyecto" size=xl bold
@@ -27,13 +27,13 @@ col gap=16 max-w=720
       p "  state count=0"
       p "  props label=Counter"
       p "  col gap=16 p=24 center"
-      p "    h1 ＃{label} size=2xl bold"
-      p "    p Count: ＃{count}"
+      p "    h1 \#{label} size=2xl bold"
+      p "    p Count: \#{count}"
       p "    row gap=8 center"
       p "      btn - @click=setCount(count - 1) variant=outline"
-      p "      span ＃{count} size=4xl bold"
+      p "      span \#{count} size=4xl bold"
       p "      btn + @click=setCount(count + 1) variant=primary"
-    p "state x=0 → useState / $state + helper setX. ＃{expr} interpola. @click son eventos. La indentación define hijos."
+    p "state x=0 → useState / $state + helper setX. \#{expr} interpola. @click son eventos. La indentación define hijos."
 
   col gap=8
     h2 "Archivo body-only" size=xl bold
@@ -42,17 +42,17 @@ col gap=16 max-w=720
       p "state count=0"
       p "props label="
       p "col gap=8 center p=16"
-      p "  p Count: ＃{count} size=lg"
+      p "  p Count: \#{count} size=lg"
       p "  btn + @click=setCount(count + 1) variant=primary"
 
   col gap=8
     h2 "Condicionales y listas" size=xl bold
     CodeSample
       p "if showHint"
-      p "  p Pista: haz click muted"
+      p "  p \"Pista: haz click\" muted"
       p "for item in items key=item.id"
       p "  row gap=8 center"
-      p "    span ＃{item.name} bold"
+      p "    span \#{item.name} bold"
       p "    btn Elegir @click=selectItem(item.id) variant=outline"
 
   col gap=8
@@ -62,7 +62,7 @@ col gap=16 max-w=720
       p "  primary: #0f766e"
       p "  bg: #fafaf9"
       p "  text: #1c1917"
-      p "  muted: #78716c"
+      p "  muted: #44403c"
       p "  radius: 10"
     p "Se emite como variables CSS. Usa color=primary en tags cuando el backend mapea tokens."
 

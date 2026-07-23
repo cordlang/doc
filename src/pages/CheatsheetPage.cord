@@ -5,7 +5,7 @@ use ../components/CodeSample
 col gap=16 max-w=720
   h1 "Cheatsheet" size=2xl bold
   p "Referencia de una pantalla. Detalle en la Guía."
-  p "Nota: ＃{expr} en estos ejemplos = interpolación; en .cord real usa # ASCII." muted
+  p "Nota: \#{expr} en estos ejemplos = interpolación; en .cord real usa # ASCII." muted
 
   col gap=8
     h2 "Esqueleto" size=xl bold
@@ -14,7 +14,7 @@ col gap=16 max-w=720
       p "  state n=0"
       p "  props title="
       p "  col gap=16 p=24"
-      p "    h1 ＃{title} bold"
+      p "    h1 \#{title} bold"
       p "    btn + @click=setN(n + 1)"
 
   col gap=8
@@ -40,7 +40,7 @@ col gap=16 max-w=720
     p "bind=email — two-way en inputs"
     p "if cond / else — condicionales"
     p "for x in xs key=x.id — listas"
-    p "＃{expr} — interpolación (no {expr} solo)"
+    p "\#{expr} — interpolación (no {expr} solo)"
     p "link Hi to=/path — enlace de router"
     p "slot — outlet / children"
     p "color=primary — token de theme"

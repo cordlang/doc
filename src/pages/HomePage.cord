@@ -15,10 +15,10 @@ col gap=16 max-w=720
       link "Cheatsheet" to=/cheatsheet
   col gap=8
     h2 "Secciones" size=xl bold
-    p "Instalación — build del CLI y primeros comandos"
-    p "Guía — sintaxis, estado, rutas y datos"
-    p "Cheatsheet — referencia rápida"
-    p "Ejemplos — catálogo del repo del compilador"
-    p "Mapa React — equivalencias Cordlang ↔ React"
-    p "Para IA — contrato do/don't para modelos"
-    p "Roadmap — estado actual y próximos pasos"
+    link "Instalación — build del CLI y primeros comandos" to=/instalacion
+    link "Guía — sintaxis, estado, rutas y datos" to=/guia
+    link "Cheatsheet — referencia rápida" to=/cheatsheet
+    link "Ejemplos — catálogo del repo del compilador" to=/ejemplos
+    link "Mapa React — equivalencias Cordlang ↔ React" to=/react
+    link "Para IA — contrato do/don't para modelos" to=/ia
+    link "Roadmap — estado actual y próximos pasos" to=/roadmap
