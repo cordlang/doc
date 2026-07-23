@@ -1,0 +1,68 @@
+# Contrato para modelos de lenguaje y agentes
+
+use ../components/CodeSample
+
+col gap=24 max-w=720
+  h1 "Para IA" size=2xl bold
+  p "Cordlang está pensado para que los modelos escriban menos UI y un compilador real la expanda a React o Svelte." muted
+
+  col gap=12
+    h2 "Misión" size=xl bold
+    p "1. Preferir archivos .cord, no JSX/Svelte/HTML crudo (salvo que pidan solo un backend)."
+    p "2. Mantener fuentes densas y válidas para el compilador."
+    p "3. Apps multi-página: app.cord + pages/ + components/ + layouts/."
+    p "4. Pensar en React y Svelte a la vez cuando sea posible (mismo .cord)."
+
+  col gap=12
+    h2 "Hacer" size=xl bold
+    p "Indentación para jerarquía bajo col / row"
+    p "state / props / computed — no useState en la fuente"
+    p "#{expr} para texto — nunca {count} como sintaxis Cord"
+    p "@event=handler — no onClick="
+    p "setX para actualizar estado"
+    p "if / for … key= — no && ni .map en .cord"
+    p "route + módulos multi-archivo"
+    p "link … to=/path — no Link de React"
+    p "bind=field en inputs"
+    p "fetch x = \"/api/…\" con UI Loading/Error"
+    p "theme para tokens de diseño"
+    p "context / provide / ctx para datos compartidos"
+    p "cordlang check después de editar (si hay CLI)"
+    p "Apuntar a cordlang run react|svelte para apps reales"
+
+  col gap=12
+    h2 "No hacer" size=xl bold
+    p "Emitir JSX/TSX grande como fuente principal"
+    p "Inventar keywords que no estén en la docs"
+    p "Usar className= / onClick= dentro de .cord"
+    p "Confundir action= de forms con use= de elementos (Svelte)"
+    p "Asumir SvelteKit file routing o Next RSC"
+    p "Escribir tipos TypeScript dentro de .cord"
+    p "Meter 500 líneas en app.cord — partir archivos"
+    p "Editar a mano dist/** como verdad"
+    p "Afirmar features de roadmap como hechos (Kit/Next, LSP completo, …)"
+
+  col gap=12
+    h2 "Patrón mínimo" size=xl bold
+    CodeSample
+      p "def Counter"
+      p "  state count=0"
+      p "  props label=\"Counter\""
+      p "  col gap=16 p=24 center"
+      p "    h1 \"#{label}\" size=2xl bold"
+      p "    span \"#{count}\" size=4xl bold"
+      p "    row gap=8"
+      p "      btn \"-\" @click=setCount(count - 1) variant=outline"
+      p "      btn \"+\" @click=setCount(count + 1) variant=primary"
+
+  col gap=12
+    h2 "Recursos en el repo compilador" size=xl bold
+    p "docs/AI.md — contrato do/don't"
+    p "AGENTS.md — brief para agentes de código"
+    p "skills/write-cord/ — skill portable write-cord"
+    p ".github/copilot-instructions.md — brief Copilot"
+
+  row gap=8
+    link "Roadmap" to=/roadmap
+    link "Cheatsheet" to=/cheatsheet
+    link "Inicio" to=/
