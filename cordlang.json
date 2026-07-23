@@ -3,5 +3,7 @@
   "version": "0.1.0",
   "entry": "src/app.cord",
   "defaultBackend": "react",
-  "outDir": "dist"
+  "outDir": "dist",
+  "lang": "es",
+  "title": "Cordlang — documentación"
 }

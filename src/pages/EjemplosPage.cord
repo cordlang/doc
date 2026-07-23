@@ -15,7 +15,7 @@ col gap=16 max-w=720
 
   col gap=8
     h2 "Archivos sueltos (examples/)" size=xl bold
-    p "counter.cord — def, state, props, botones, interpolacion"
+    p "counter.cord — def, state, props, botones, interpolación"
     p "interp.cord — casos límite de interpolación"
     p "routes.cord — boceto de routing"
     p "shop.cord — UI tipo tienda"

@@ -3,9 +3,9 @@
 use ../components/DocNav
 
 layout docs
-  header sticky bg=white shadow=sm
+  header sticky z=40 bg=white shadow=sm
     row between p=16
-      link "Cordlang" to=/
+      link "Cordlang" to=/ bold size=xl
       p "Documentación en español" size=sm muted
   row
     aside sticky w=240 p=16 bg=gray-100 min-h=screen

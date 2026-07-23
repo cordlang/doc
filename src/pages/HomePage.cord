@@ -8,13 +8,13 @@ col gap=16 max-w=720
     p "Menos boilerplate que JSX, pensado también para que los modelos de lenguaje describan interfaces con menos tokens, sin dejar de producir apps reales."
   col gap=8
     h2 "Empezar" size=xl bold
-    p "Este propio sitio está escrito en Cordlang. Sigue estos pasos:"
+    p "Este propio sitio está escrito en Cordlang. Empieza por instalación o la guía:"
     row gap=12
       link "Instalación" to=/instalacion
       link "Guía práctica" to=/guia
       link "Cheatsheet" to=/cheatsheet
   col gap=8
-    h2 "Secciones" size=xl bold
+    h2 "Índice" size=xl bold
     link "Instalación — build del CLI y primeros comandos" to=/instalacion
     link "Guía — sintaxis, estado, rutas y datos" to=/guia
     link "Cheatsheet — referencia rápida" to=/cheatsheet
@@ -22,3 +22,4 @@ col gap=16 max-w=720
     link "Mapa React — equivalencias Cordlang ↔ React" to=/react
     link "Para IA — contrato do/don't para modelos" to=/ia
     link "Roadmap — estado actual y próximos pasos" to=/roadmap
+    p "Mapa Svelte: diferido (ver Roadmap); el foco de este sitio es React." muted size=sm

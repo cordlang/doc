@@ -1,4 +1,5 @@
 # Sidebar navigation for the docs shell
+# Active route highlight deferred (no NavLink / aria-current in Cord yet)
 
 col gap=8
   p "Documentación" size=sm bold

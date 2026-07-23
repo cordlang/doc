@@ -68,8 +68,23 @@ npm run dev
 
 ## Trampas del lenguaje (al editar docs)
 
-- **Interpolación:** `#{expr}` se evalúa. Para mostrar la sintaxis en ejemplos usa `\#{expr}`.
+- **Interpolación:** `#{expr}` se evalúa en runtime. Para mostrar la sintaxis literal en ejemplos usa `\#{expr}` (el compilador emite el texto `#{…}`).
 - **Comillas en strings:** `"say \"hi\""` ya funciona (lexer unescape). Prefiere ejemplos sin comillas anidadas cuando se pueda.
 - **Nombres con punto:** `"build.bat"` es texto literal (no expresión JS).
 - **`slot`:** en layouts → outlet de router; en componentes (`CodeSample`) → `children`.
 - **No edites `dist/`** como fuente de verdad.
+
+## Scaffold / meta HTML
+
+En `cordlang.json` puedes fijar:
+
+- `lang` — atributo `html lang` (este sitio usa `"es"`)
+- `title` — `<title>` (si falta, se usa `name`)
+
+El scaffold React envuelve la app en `ErrorBoundary`.
+
+## Limitaciones UX documentadas
+
+- **Nav activa** (`aria-current` / `NavLink`): diferida — Cord aún no expone un primitivo de link activo; el sidebar lista rutas sin resaltar la actual.
+- **Mapa Svelte:** diferido; ver Roadmap. Este sitio documenta el backend React.
+- **Responsive:** el scaffold apila `aside` bajo ~768px; el header sticky usa `z-40`.
