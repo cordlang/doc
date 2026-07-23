@@ -1,0 +1,16 @@
+# Docs app shell — sidebar + main outlet
+
+use ../components/DocNav
+
+layout docs
+  header sticky bg=white shadow=sm
+    row between center p=16
+      h1 "Cordlang" size=xl bold color=primary
+      p "Documentación en español" muted size=sm
+  row
+    aside w=240 p=16 bg=gray-50
+      DocNav
+    main p=24
+      slot
+  footer muted center p=16
+    p "Sitio generado con Cordlang → React"

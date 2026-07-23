@@ -1,6 +1,12 @@
-# Entry: layout + routes (pages/components are separate files)
+# Entry: theme + docs layout + routes
 
-use layouts/default
+theme docs
+  primary: "#0f766e"
+  bg: "#fafaf9"
+  text: "#1c1917"
+  muted: "#78716c"
+  radius: 10
+
+use layouts/docs
 
 route / => pages/HomePage
-route /about => pages/AboutPage

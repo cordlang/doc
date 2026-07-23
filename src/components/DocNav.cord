@@ -1,0 +1,12 @@
+# Sidebar navigation for the docs shell
+
+col gap=8
+  p "Documentación" size=sm bold muted
+  link "Inicio" to=/
+  link "Instalación" to=/instalacion
+  link "Guía" to=/guia
+  link "Cheatsheet" to=/cheatsheet
+  link "Ejemplos" to=/ejemplos
+  link "Mapa React" to=/react
+  link "Para IA" to=/ia
+  link "Roadmap" to=/roadmap

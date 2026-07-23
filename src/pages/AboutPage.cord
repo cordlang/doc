@@ -1,4 +1,0 @@
-col gap=16 max-w=640
-  h1 "About" size=2xl bold
-  p "This page lives in src/pages/AboutPage.cord" muted
-  link "Back home" to=/
