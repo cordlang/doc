@@ -2,7 +2,8 @@
 
 use ../components/CodeSample
 
-col gap=16 max-w=720
+col gap=24 max-w=720
+  p "Referencia / Mapa React" size=sm muted
   h1 "Mapa React" size=2xl bold
   p "Cordlang no es un subset de JSX: es una capa compacta que se compila a React (hooks, JSX, React Router)."
 
@@ -55,7 +56,6 @@ col gap=16 max-w=720
     p "Hoy el backend es SPA (Vite + React Router), no Next.js RSC ni file routing de frameworks meta."
     p "No edites dist/react como fuente de verdad: se regenera."
 
-  row gap=8
-    link "Para IA" to=/ia
-    link "Guía" to=/guia
-    link "Inicio" to=/
+  row between py=16
+    link "← Ejemplos" to=/ejemplos
+    link "Siguiente: Para IA →" to=/ia

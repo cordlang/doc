@@ -1,16 +1,15 @@
-# Docs app shell — sidebar + main outlet
+# Docs shell — sidebar + content (ryunix-like structure)
 
+use ../components/SiteHeader
+use ../components/SiteFooter
 use ../components/DocNav
 
 layout docs
-  header sticky z=40 bg=white shadow=sm
-    row between p=16
-      link "Cordlang" to=/ bold size=xl
-      p "Documentación en español" size=sm muted
-  row
-    aside sticky w=240 p=16 bg=gray-100 min-h=screen
-      DocNav
-    main p=24 flex-1
-      slot
-  footer center p=16
-    p "Sitio generado con Cordlang → React" size=sm muted
+  col min-h=screen
+    SiteHeader
+    row flex-1 max-w=1280
+      aside sticky w=240 px=16 py=24 bg=surfaceMuted
+        DocNav
+      main px=32 py=24 flex-1
+        slot
+    SiteFooter

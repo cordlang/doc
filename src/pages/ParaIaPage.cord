@@ -2,7 +2,8 @@
 
 use ../components/CodeSample
 
-col gap=16 max-w=720
+col gap=24 max-w=720
+  p "Más / Para IA" size=sm muted
   h1 "Para IA" size=2xl bold
   p "Cordlang está pensado para que los modelos escriban menos UI y un compilador real la expanda a React o Svelte."
 
@@ -62,7 +63,6 @@ col gap=16 max-w=720
     p "skills/write-cord/ — skill portable write-cord"
     p ".github/copilot-instructions.md — brief Copilot"
 
-  row gap=8
-    link "Roadmap" to=/roadmap
-    link "Cheatsheet" to=/cheatsheet
-    link "Inicio" to=/
+  row between py=16
+    link "← Mapa React" to=/react
+    link "Siguiente: Roadmap →" to=/roadmap

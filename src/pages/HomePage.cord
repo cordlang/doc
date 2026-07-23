@@ -1,25 +1,48 @@
-# Home — qué es Cordlang y por dónde empezar
+# Home — marketing landing (ryunix structure, Cord palette)
 
-col gap=16 max-w=720
-  h1 "Documentación de Cordlang" size=2xl bold
-  p "Lenguaje intermedio compacto para UI: escribes archivos .cord una vez y el compilador genera React, Svelte 5 o un preview HTML nativo."
-  col gap=8
-    h2 "Por qué existe" size=xl bold
-    p "Menos boilerplate que JSX, pensado también para que los modelos de lenguaje describan interfaces con menos tokens, sin dejar de producir apps reales."
-  col gap=8
-    h2 "Empezar" size=xl bold
-    p "Este propio sitio está escrito en Cordlang. Empieza por instalación o la guía:"
-    row gap=12
-      link "Instalación" to=/instalacion
-      link "Guía práctica" to=/guia
-      link "Cheatsheet" to=/cheatsheet
-  col gap=8
-    h2 "Índice" size=xl bold
-    link "Instalación — build del CLI y primeros comandos" to=/instalacion
-    link "Guía — sintaxis, estado, rutas y datos" to=/guia
-    link "Cheatsheet — referencia rápida" to=/cheatsheet
-    link "Ejemplos — catálogo del repo del compilador" to=/ejemplos
-    link "Mapa React — equivalencias Cordlang ↔ React" to=/react
-    link "Para IA — contrato do/don't para modelos" to=/ia
-    link "Roadmap — estado actual y próximos pasos" to=/roadmap
-    p "Mapa Svelte: diferido (ver Roadmap); el foco de este sitio es React." muted size=sm
+use ../components/CodeSample
+
+col gap=48 px=24 py=40 max-w=1280
+  row gap=40
+    col gap=16 flex-1
+      h1 "UI compacta. Un .cord, varios backends." size=4xl bold
+      p "Cordlang es un lenguaje intermedio para interfaces: menos boilerplate que JSX, pensado también para que los modelos describan UI con menos tokens." muted
+      row gap=16
+        link "Leer la guía" to=/guia bold
+        link "Instalación" to=/instalacion
+    col flex-1
+      CodeSample title="Empezar en local"
+        p "make -C cordlang"
+        p "cd my-app"
+        p "../cordlang/cordlang run react"
+        p "cd dist/react && npm run dev"
+
+  col gap=16
+    h2 "Por qué Cordlang" size=2xl bold
+    grid cols=3 gap=16
+      col gap=8 p=16 bg=surface rounded=12 border
+        p "Compacto" bold
+        p "Menos ruido que JSX: tags, attrs e indentación definen la UI." muted size=sm
+      col gap=8 p=16 bg=surface rounded=12 border
+        p "Multi-backend" bold
+        p "El mismo src/**/*.cord genera React, Svelte 5 o preview HTML." muted size=sm
+      col gap=8 p=16 bg=surface rounded=12 border
+        p "Listo para IA" bold
+        p "Sintaxis densa y predecible para agentes y modelos." muted size=sm
+
+  col gap=16
+    h2 "Explorar la documentación" size=2xl bold
+    col gap=12
+      link "Instalación — build del CLI y primeros comandos" to=/instalacion
+      link "Guía — sintaxis, estado, rutas y datos" to=/guia
+      link "Cheatsheet — referencia rápida" to=/cheatsheet
+      link "Ejemplos — catálogo del repo del compilador" to=/ejemplos
+      link "Mapa React — equivalencias Cordlang ↔ React" to=/react
+      link "Para IA — contrato do/don't para modelos" to=/ia
+      link "Roadmap — estado y próximos pasos" to=/roadmap
+    p "Mapa Svelte: diferido; el foco de este sitio es React." muted size=sm
+
+  col gap=12 center py=24
+    h2 "Siguiente paso" size=xl bold
+    p "Arranca por la guía práctica o instala el CLI." muted
+    link "Ir a la guía" to=/guia bold

@@ -2,7 +2,8 @@
 
 use ../components/CodeSample
 
-col gap=16 max-w=720
+col gap=24 max-w=720
+  p "Empezar / Instalación" size=sm muted
   h1 "Instalación" size=2xl bold
   p "Cómo construir el CLI y arrancar un proyecto Cordlang."
 
@@ -47,6 +48,7 @@ col gap=16 max-w=720
     CodeSample
       p "../cordlang/cordlang check"
       p "../cordlang/cordlang run react"
-    row gap=8
-      link "Siguiente: Guía" to=/guia
-      link "Volver al inicio" to=/
+
+  row between py=16
+    link "Inicio" to=/
+    link "Siguiente: Guía →" to=/guia

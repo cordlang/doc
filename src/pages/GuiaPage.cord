@@ -2,7 +2,8 @@
 
 use ../components/CodeSample
 
-col gap=16 max-w=720
+col gap=24 max-w=720
+  p "Empezar / Guía" size=sm muted
   h1 "Guía práctica" size=2xl bold
   p "Sintaxis, componentes, estado, rutas y datos. Ejemplos listos para copiar."
   p "Nota: en bloques de ejemplo, \#{expr} muestra la interpolación; en .cord real usa # ASCII." muted
@@ -93,7 +94,6 @@ col gap=16 max-w=720
       p "  p Listo"
     p "Pon JSON bajo public/. Para forms: action form = submitForm pending=saving y bind= en inputs."
 
-  row gap=8
-    link "Cheatsheet" to=/cheatsheet
-    link "Instalación" to=/instalacion
-    link "Inicio" to=/
+  row between py=16
+    link "← Instalación" to=/instalacion
+    link "Siguiente: Cheatsheet →" to=/cheatsheet

@@ -1,19 +1,26 @@
-# Entry: theme + docs layout + routes
+# Entry: theme + layouts + routes
 
 theme docs
   primary: "#0f766e"
+  accent: "#0d9488"
   bg: "#fafaf9"
+  surface: "#ffffff"
+  surfaceMuted: "#f5f5f4"
   text: "#1c1917"
-  muted: "#44403c"
-  radius: 10
+  muted: "#57534e"
+  border: "#e7e5e4"
+  codebg: "#1c1917"
+  codefg: "#e7e5e4"
+  radius: 12
 
+use layouts/default
 use layouts/docs
 
 route / => pages/HomePage
-route /instalacion => pages/InstalacionPage
-route /guia => pages/GuiaPage
-route /cheatsheet => pages/CheatsheetPage
-route /ejemplos => pages/EjemplosPage
-route /react => pages/ReactMapaPage
-route /ia => pages/ParaIaPage
-route /roadmap => pages/RoadmapPage
+route /instalacion => pages/InstalacionPage layout=docs
+route /guia => pages/GuiaPage layout=docs
+route /cheatsheet => pages/CheatsheetPage layout=docs
+route /ejemplos => pages/EjemplosPage layout=docs
+route /react => pages/ReactMapaPage layout=docs
+route /ia => pages/ParaIaPage layout=docs
+route /roadmap => pages/RoadmapPage layout=docs

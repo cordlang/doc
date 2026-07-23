@@ -2,7 +2,8 @@
 
 use ../components/CodeSample
 
-col gap=16 max-w=720
+col gap=24 max-w=720
+  p "Referencia / Cheatsheet" size=sm muted
   h1 "Cheatsheet" size=2xl bold
   p "Referencia de una pantalla. Detalle en la Guía."
   p "Nota: \#{expr} en estos ejemplos = interpolación; en .cord real usa # ASCII." muted
@@ -61,7 +62,6 @@ col gap=16 max-w=720
       p "check | fmt | symbols | goto Name"
       p "compile file.cord --backend react|svelte|html|--ir"
 
-  row gap=8
-    link "Guía" to=/guia
-    link "Ejemplos" to=/ejemplos
-    link "Inicio" to=/
+  row between py=16
+    link "← Guía" to=/guia
+    link "Siguiente: Ejemplos →" to=/ejemplos

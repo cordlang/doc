@@ -1,6 +1,7 @@
 # Roadmap — estado y visión
 
-col gap=16 max-w=720
+col gap=24 max-w=720
+  p "Más / Roadmap" size=sm muted
   h1 "Roadmap" size=2xl bold
   p "Resumen en español del norte del proyecto. El detalle vive en cordlang/docs/ROADMAP.md."
 
@@ -47,7 +48,7 @@ col gap=16 max-w=720
   col gap=8
     h2 "Este sitio" size=xl bold
     p "La documentación en español se mantiene como app Cordlang en el repo doc — dogfooding del compilador."
-    row gap=8
-      link "Inicio" to=/
-      link "Instalación" to=/instalacion
-      link "Guía" to=/guia
+
+  row between py=16
+    link "← Para IA" to=/ia
+    link "Inicio" to=/

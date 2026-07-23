@@ -2,7 +2,8 @@
 
 use ../components/CodeSample
 
-col gap=16 max-w=720
+col gap=24 max-w=720
+  p "Referencia / Ejemplos" size=sm muted
   h1 "Ejemplos" size=2xl bold
   p "Catálogo orientativo del repositorio del compilador (cordlang). No se duplica aquí el código fuente."
 
@@ -46,7 +47,6 @@ col gap=16 max-w=720
     h2 "Fixtures golden (tests/fixtures/)" size=xl bold
     p "Usados por CI para snapshots de codegen: basic_counter, if_for, interp, routes_simple, nested_routes, react_phase_d, svelte_phase_e, unknown_comp (debe fallar en check)."
 
-  row gap=8
-    link "Mapa React" to=/react
-    link "Cheatsheet" to=/cheatsheet
-    link "Inicio" to=/
+  row between py=16
+    link "← Cheatsheet" to=/cheatsheet
+    link "Siguiente: Mapa React →" to=/react

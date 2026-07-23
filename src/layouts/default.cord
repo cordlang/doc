@@ -1,0 +1,11 @@
+# Marketing shell — no docs sidebar (Home)
+
+use ../components/SiteHeader
+use ../components/SiteFooter
+
+layout default
+  col min-h=screen
+    SiteHeader
+    main flex-1
+      slot
+    SiteFooter
