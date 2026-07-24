@@ -2,13 +2,13 @@
 
 use ../components/CodeSample
 
-section density=comfortable gap=24 class=docs-main
+section density=comfortable gap=32 class=docs-main
   p "Referencia / Cheatsheet" type=caption muted
   h1 "Cheatsheet" type=title class=brand-mark
   p "Referencia de una pantalla. Detalle en la Guía." type=body
   p "Nota: \#{expr} en estos ejemplos = interpolación; en .cord real usa # ASCII." muted
 
-  col gap=8
+  col gap=16
     h2 "Esqueleto" size=xl bold
     CodeSample
       p "def Name"
@@ -18,7 +18,7 @@ section density=comfortable gap=24 class=docs-main
       p "    h1 \#{title} bold"
       p "    btn + @click=setN(n + 1)"
 
-  col gap=8
+  col gap=16
     h2 "Declaraciones" size=xl bold
     p "state x=0 — estado (React useState / Svelte $state) + setX"
     p "props a= — props con default"
@@ -33,7 +33,7 @@ section density=comfortable gap=24 class=docs-main
     p "lazy X = path — carga diferida"
     p "store n = 0 — solo Svelte writable"
 
-  col gap=8
+  col gap=16
     h2 "UI" size=xl bold
     p "col row stack grid — layouts flex/grid"
     p "btn link input h1..p — primitivos"
@@ -46,7 +46,7 @@ section density=comfortable gap=24 class=docs-main
     p "slot — outlet / children"
     p "color=primary — token de theme"
 
-  col gap=8
+  col gap=16
     h2 "Cableado de app" size=xl bold
     CodeSample
       p "theme app"
@@ -55,7 +55,7 @@ section density=comfortable gap=24 class=docs-main
       p "route / => pages/HomePage"
       p "route /p/:id => pages/ProductPage"
 
-  col gap=8
+  col gap=16
     h2 "CLI" size=xl bold
     CodeSample
       p "run | run react|svelte [--check] [--watch]"

@@ -15,8 +15,8 @@ const THEME_VARS = {
     "--color-codebg": "#0c0f12",
     "--color-codefg": "#d7e0dc",
     "--signal-ink": "#0a6b52",
-    "--focus-ring": "#0c0f12",
-    "--focus-ring-soft": "color-mix(in srgb, #3DFFB5 55%, transparent)",
+    "--focus-ring": "#0a6b52",
+    "--focus-gap": "#f3f1ec",
     "--selection-bg": "#3DFFB5",
     "--selection-fg": "#0c0f12",
     "--paper": "#f3f1ec",
@@ -37,7 +37,7 @@ const THEME_VARS = {
     "--color-codefg": "#d7e0dc",
     "--signal-ink": "#3DFFB5",
     "--focus-ring": "#3DFFB5",
-    "--focus-ring-soft": "color-mix(in srgb, #3DFFB5 35%, transparent)",
+    "--focus-gap": "#0c0f12",
     "--selection-bg": "#3DFFB5",
     "--selection-fg": "#0c0f12",
     "--paper": "#0c0f12",
@@ -95,15 +95,37 @@ function resolveInitialTheme() {
 
 function filterSearch(root, query) {
   const q = (query || "").trim().toLowerCase();
-  root.querySelectorAll("a").forEach((el) => {
+  const links = root.querySelectorAll(".search-panel__results a, a");
+  let visible = 0;
+  links.forEach((el) => {
+    // Skip if somehow not a result link inside results container when mixed
+    if (el.closest(".search-panel__results") === null && root.querySelector(".search-panel__results")) {
+      return;
+    }
     const hay = (
       el.getAttribute("data-search") ||
       el.getAttribute("title") ||
       el.textContent ||
       ""
     ).toLowerCase();
-    el.hidden = Boolean(q) && !hay.includes(q);
+    const show = !q || hay.includes(q);
+    el.classList.toggle("is-search-hidden", !show);
+    el.hidden = !show;
+    if (show) visible++;
   });
+  const empty = root.querySelector(".search-empty, #doc-search-empty");
+  if (empty) {
+    const showEmpty = Boolean(q) && visible === 0;
+    empty.classList.toggle("is-visible", showEmpty);
+    empty.hidden = !showEmpty;
+  }
+}
+
+function syncDocSearch() {
+  const input = document.getElementById("doc-search");
+  const panel = input?.closest(".search-panel");
+  if (!input || !panel) return;
+  filterSearch(panel, input.value);
 }
 
 document.addEventListener("input", (e) => {
@@ -113,6 +135,27 @@ document.addEventListener("input", (e) => {
   const panel = t.closest(".search-panel");
   if (panel) filterSearch(panel, t.value);
 });
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    const panel = document.querySelector(".search-panel");
+    if (panel) {
+      const btn = document.querySelector(".header-tool");
+      btn?.click();
+    }
+  }
+});
+
+// When the search panel mounts (React), focus input and reset filter
+const searchMountObs = new MutationObserver(() => {
+  const input = document.getElementById("doc-search");
+  if (!input || input.dataset.ready === "1") return;
+  input.dataset.ready = "1";
+  input.focus();
+  syncDocSearch();
+  input.addEventListener("input", () => syncDocSearch());
+});
+searchMountObs.observe(document.documentElement, { childList: true, subtree: true });
 
 document.addEventListener("click", (e) => {
   const themeBtn = e.target.closest?.(".theme-toggle, .theme-set-light, .theme-set-dark");

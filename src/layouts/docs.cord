@@ -8,9 +8,8 @@ layout docs
   col min-h=screen
     SiteHeader
     row flex-1 max-w=1280 class=docs-shell-main
-      aside sticky w=240 md:px=16 px=12 py=24 class=docs-aside
+      aside sticky top=16 w=240 px=16 py=24 class=docs-aside
         DocNav
-      main md:px=32 px=20 md:py=32 py=24 flex-1 class=page-enter
-        section density=comfortable
-          slot
+      main px=32 py=40 flex-1 class=page-enter
+        slot
     SiteFooter

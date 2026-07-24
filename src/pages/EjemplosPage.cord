@@ -4,7 +4,7 @@ use ../components/CodeSample
 use ../components/LiveCounter
 use ../components/LiveListDemo
 
-section density=comfortable gap=24 class=docs-main
+section density=comfortable gap=32 class=docs-main
   p "Referencia / Ejemplos" type=caption muted
   h1 "Ejemplos" type=title class=brand-mark
   p "Catálogo orientativo del repositorio del compilador, con demos vivas en esta página." type=body
@@ -14,14 +14,14 @@ section density=comfortable gap=24 class=docs-main
     LiveCounter label="Ejemplos · Counter"
     LiveListDemo
 
-  col gap=8
+  col gap=16
     h2 "Cómo compilar un ejemplo" size=xl bold
     CodeSample title="CLI" text="cordlang compile examples/counter.cord --backend react"
       p "cordlang compile examples/counter.cord --backend react"
       p "cordlang compile examples/counter.cord --backend svelte"
       p "cordlang compile examples/counter.cord --ir"
 
-  col gap=8
+  col gap=16
     h2 "Archivos sueltos (examples/)" size=xl bold
     p "counter.cord — def, state, props, botones, interpolación"
     p "interp.cord — casos límite de interpolación"
@@ -36,7 +36,7 @@ section density=comfortable gap=24 class=docs-main
     p "svelte_ctx_params.cord — contexto + params :id"
     p "public/api/products.json — JSON estático para demos de fetch"
 
-  col gap=8
+  col gap=16
     h2 "Demo multi-archivo (my-app/)" size=xl bold
     p "src/app.cord — theme + routes"
     p "src/layouts/default.cord — shell + slot"
@@ -50,7 +50,7 @@ section density=comfortable gap=24 class=docs-main
       p "../cordlang symbols"
       p "../cordlang goto Counter"
 
-  col gap=8
+  col gap=16
     h2 "Fixtures golden (tests/fixtures/)" size=xl bold
     p "Usados por CI para snapshots de codegen: basic_counter, if_for, interp, routes_simple, nested_routes, react_phase_d, svelte_phase_e, unknown_comp (debe fallar en check)."
 

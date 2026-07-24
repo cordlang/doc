@@ -2,20 +2,27 @@
 
 use ../components/CodeSample
 
-section density=comfortable gap=24 class=docs-main
+section density=comfortable gap=32 class=docs-main
   p "Más / Para IA" type=caption muted
   h1 "Para IA" type=title class=brand-mark
-  p "Cordlang está pensado para que los modelos escriban menos UI y un compilador real la expanda a React, Svelte y otros backends." type=body
+  p "Norte del proyecto: vibecoding e IA con el menor gasto de tokens posible. .cord denso → check determinista → backends reales. Sin LLM en compile." type=body
 
-  col gap=8
+  col gap=16
+    h2 "Por qué Cordlang (para modelos)" size=xl bold
+    p "Menos tokens que JSX/Svelte por la misma UI — prompts, contexto y diffs más baratos."
+    p "Superficie pequeña y estable: schema + check atrapan alucinaciones antes de tocar dist/."
+    p "Un fuente para React y Svelte; no reescribir frameworks en el prompt."
+    p "Si otra doc prioriza amplitud de backends o ‘otro React’, ignóralo: el contrato IA manda."
+
+  col gap=16
     h2 "Misión" size=xl bold
     p "1. Preferir archivos .cord, no JSX/Svelte/HTML crudo (salvo que pidan solo un backend)."
-    p "2. Mantener fuentes densas y válidas para el compilador."
+    p "2. Mantener fuentes densas y válidas — cada línea de ceremonia cuesta tokens."
     p "3. Apps multi-página: app.cord + pages/ + components/ + layouts/."
     p "4. Pensar en React y Svelte a la vez cuando sea posible (mismo .cord)."
     p "5. Tras editar: cordlang check (mejor --json para agentes)."
 
-  col gap=8
+  col gap=16
     h2 "Hacer" size=xl bold
     p "Indentación para jerarquía bajo col / row"
     p "state / props / computed — no useState en la fuente"
@@ -33,9 +40,9 @@ section density=comfortable gap=24 class=docs-main
     p "cordlang check / check --json / analyze / ai doctor"
     p "Apuntar a cordlang run react|svelte (y meta next|sveltekit si aplica)"
 
-  col gap=8
+  col gap=16
     h2 "No hacer" size=xl bold
-    p "Emitir JSX/TSX grande como fuente principal"
+    p "Emitir JSX/TSX grande como fuente principal (quema tokens y salta el check)"
     p "Inventar keywords que no estén en la docs"
     p "Usar className= / onClick= dentro de .cord"
     p "Confundir action= de forms con use= de elementos (Svelte)"
@@ -44,8 +51,9 @@ section density=comfortable gap=24 class=docs-main
     p "Meter 500 líneas en app.cord — partir archivos"
     p "Editar a mano dist/** como verdad"
     p "Meter LLM en el path de compile"
+    p "Priorizar Vue/Solid/email/PDF/Next/Kit sobre el loop IA (son meta / experimental)"
 
-  col gap=8
+  col gap=16
     h2 "Patrón mínimo" size=xl bold
     CodeSample
       p "def Counter"
@@ -58,9 +66,9 @@ section density=comfortable gap=24 class=docs-main
       p "      btn - @click=setCount(count - 1) variant=outline purpose=action"
       p "      btn + @click=setCount(count + 1) variant=primary purpose=action"
 
-  col gap=8
+  col gap=16
     h2 "Recursos en el repo compilador" size=xl bold
-    p "docs/AI_CONTEXT.md — contrato compacto (empezar aquí)"
+    p "docs/AI_CONTEXT.md — contrato compacto (empezar aquí; ahorra tokens de contexto)"
     p "docs/AI.md — contrato do/don't completo"
     p "docs/schema/attrs.json — tags/attrs machine-readable"
     p "AGENTS.md — brief para agentes de código"

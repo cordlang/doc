@@ -5,11 +5,11 @@ use ../components/DocToc
 use ../components/LiveCounter
 use ../components/LiveListDemo
 
-section density=comfortable gap=24 class=docs-main
+section density=comfortable gap=32 class=docs-main
   p "Empezar / Guía" type=caption muted
   h1 "Guía práctica" type=title class=brand-mark
-  p "Sintaxis, componentes, estado, rutas y datos. Ejemplos listos para copiar — y demos vivas." type=body
-  p "Nota: en bloques de ejemplo, \#{expr} muestra la interpolación; en .cord real usa # ASCII." muted
+  p "Sintaxis densa (pocos tokens) para vibecode e IA: componentes, estado, rutas y datos. Ejemplos listos para copiar — y demos vivas." type=body
+  p "Nota: en bloques de ejemplo, \#{expr} muestra la interpolación; en .cord real usa # ASCII. Contrato agentes: Para IA." muted
 
   DocToc
     link "Forma del proyecto" to=/guia#forma
@@ -20,7 +20,7 @@ section density=comfortable gap=24 class=docs-main
     link "Rutas y layout" to=/guia#rutas
     link "Fetch" to=/guia#fetch
 
-  col gap=8 id=forma
+  col gap=16 id=forma
     h2 "Forma del proyecto" size=xl bold
     CodeSample title="arbol" text="my-app/ cordlang.json src/app.cord"
       p "my-app/"
@@ -33,7 +33,7 @@ section density=comfortable gap=24 class=docs-main
       p "    components/*.cord"
     p "app.cord debe quedarse fino: solo cablea el shell y las rutas."
 
-  col gap=8 id=state
+  col gap=16 id=state
     h2 "Componente con state y props" size=xl bold
     CodeSample title="Counter" text="def Counter / state count=0 / btn + @click=setCount(count + 1)"
       p "def Counter"
@@ -48,13 +48,13 @@ section density=comfortable gap=24 class=docs-main
       p "      btn + @click=setCount(count + 1) variant=primary"
     p "state x=0 → useState / $state + helper setX. \#{expr} interpola. @click son eventos. La indentación define hijos."
 
-  col gap=12 id=demo
+  col gap=16 id=demo
     h2 "Demo en vivo" size=xl bold
     p "El mismo patrón, ejecutándose en esta página:"
     LiveCounter label="Guía · Counter"
     LiveListDemo
 
-  col gap=8
+  col gap=16
     h2 "Archivo body-only" size=xl bold
     p "Si el archivo se llama Counter.cord, el nombre del componente es Counter y no hace falta def."
     CodeSample title="body-only" text="state count=0 / btn + @click=setCount(count + 1)"
@@ -64,7 +64,7 @@ section density=comfortable gap=24 class=docs-main
       p "  p Count: \#{count} size=lg"
       p "  btn + @click=setCount(count + 1) variant=primary"
 
-  col gap=8 id=cond
+  col gap=16 id=cond
     h2 "Condicionales y listas" size=xl bold
     CodeSample title="if / for" text="if showHint / for item in items key=item.id"
       p "if showHint"
@@ -74,7 +74,7 @@ section density=comfortable gap=24 class=docs-main
       p "    span \#{item.name} bold"
       p "    btn Elegir @click=selectItem(item.id) variant=outline"
 
-  col gap=8 id=theme
+  col gap=16 id=theme
     h2 "Theme" size=xl bold
     CodeSample title="Theme" text="theme docs / primary #0c0f12 / accent #3DFFB5"
       p "theme docs"
@@ -86,7 +86,7 @@ section density=comfortable gap=24 class=docs-main
       p "  radius: 14"
     p "Se emite como variables CSS. Usa color=primary en tags cuando el backend mapea tokens."
 
-  col gap=8 id=rutas
+  col gap=16 id=rutas
     h2 "Multi-archivo: rutas y layout" size=xl bold
     CodeSample title="app cord" text="use layouts/docs / route /guia => pages/GuiaPage"
       p "theme docs"
@@ -101,7 +101,7 @@ section density=comfortable gap=24 class=docs-main
       p "    slot"
     p "use path carga un módulo. route declara la URL y carga la página. layout + slot es el shell."
 
-  col gap=8 id=fetch
+  col gap=16 id=fetch
     h2 "Fetch y formularios" size=xl bold
     CodeSample title="Fetch" text="fetch products = /api/products.json"
       p "fetch products = /api/products.json"

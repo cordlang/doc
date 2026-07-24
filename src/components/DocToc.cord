@@ -2,6 +2,6 @@
 
 props heading="En esta página"
 
-col gap=8 class=toc p=16 bg=surfaceMuted rounded=12
+col gap=12 class=toc p=20 bg=surfaceMuted rounded=12
   p "#{heading}" size=sm bold muted
   slot

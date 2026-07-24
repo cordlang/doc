@@ -3,14 +3,16 @@
 Sitio de documentación oficial escrito en **Cordlang** y generado a **React**.
 Todo el contenido visible está en español; la fuente de verdad es `src/**/*.cord` (no editar `dist/`).
 
+**Posicionamiento (manda sobre otras lecturas):** Cordlang es un **IR de UI para vibecode e IA** — fuentes densas, **menos tokens** que JSX, `check` determinista, sin LLM en `compile`. Si alguna página o doc hermano prioriza “otro framework” o amplitud de backends, gana este contrato. Contrato agentes: ruta `/ia` y `../cordlang/docs/AI_CONTEXT.md`.
+
 Dirección visual: **Signal Precision** (tinta + acento `#3DFFB5`, tipografías Syne / IBM Plex). Atmósfera y motion en `public/site.css` + helpers en `public/site.js`.
 
 ## Notas de backends (2026)
 
-**Contrato default:** React / Svelte / HTML preview.  
-Además, el CLI emite **Vue 3**, **Solid**, **email**, **PDF**, y meta **Next** / **SvelteKit** como destinos **experimentales** (no el foco IA). Detalle en `../cordlang/docs/`.
+**Contrato default (loop IA):** React / Svelte / HTML preview.  
+Además, el CLI emite **Vue 3**, **Solid**, **email**, **PDF**, y meta **Next** / **SvelteKit** como destinos **experimentales** — útiles, pero **no** el norte de producto ni el contrato IA. Detalle en `../cordlang/docs/`.
 
-Playground WASM: stub (`PLAYGROUND.md`) — aplazado.
+Playground WASM: stub (`PLAYGROUND.md`) — aplazado respecto al loop IA.
 
 ## Requisitos
 
