@@ -3,6 +3,12 @@
 Sitio de documentación oficial escrito en **Cordlang** y generado a **React**.
 Todo el contenido visible está en español; la fuente de verdad es `src/**/*.cord` (no editar `dist/`).
 
+## Notas de backends (2026)
+
+Además de React (foco de este sitio), el CLI hermano `../cordlang` ya emite **Vue 3**, **Solid**, **email** HTML estático y **PDF** (HTML + herramienta externa), más meta **Next** / **SvelteKit**. Detalle en `../cordlang/docs/` (`VUE.md`, `SOLID.md`, `EMAIL.md`, …).
+
+Ecosistema reciente: `cordlang init --template <id>`, `cordlang add` (paquetes locales), playground stub WASM.
+
 ## Requisitos
 
 - Compilador Cordlang construido desde el repo hermano `../cordlang`

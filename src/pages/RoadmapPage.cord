@@ -11,7 +11,8 @@ col gap=24 max-w=720
     p "React → dist/react (Vite + React Router)"
     p "Svelte 5 → dist/svelte (Vite + runes)"
     p "HTML → preview nativo en el CLI"
-    p "Futuro: Vue / Solid / targets RSC — según roadmap"
+    p "Futuro cercano: playground WASM real, registry remoto de paquetes, native Flutter"
+    p "Ya en CLI: Vue, Solid, email, PDF, Next, SvelteKit, cordlang add, init --template"
 
   col gap=8
     h2 "Ya funciona" size=xl bold
@@ -26,7 +27,10 @@ col gap=24 max-w=720
     p "theme tokens → CSS vars"
     p "fetch, forms action, context"
     p "DX: check, fmt, symbols, goto, --watch, --check"
-    p "Backends React y Svelte con scaffolds Vite"
+    p "Backends React, Svelte, Vue y Solid con scaffolds Vite"
+    p "Email HTML estático y PDF (HTML + conversión externa)"
+    p "Meta Next / SvelteKit (wrap SPA)"
+    p "cordlang init --template · cordlang add (paquetes locales)"
 
   col gap=8
     h2 "Éxito de producto" size=xl bold
@@ -40,7 +44,9 @@ col gap=24 max-w=720
     h2 "Próximos frentes (alto nivel)" size=xl bold
     p "Mapa Svelte dedicado — pendiente (hoy el foco del sitio es React)"
     p "Paridad de features entre backends"
-    p "Más targets (Vue, Solid, meta-frameworks con cuidado)"
+    p "Playground WASM en el navegador (hoy: stub + CLI)"
+    p "Registry remoto de paquetes .cord"
+    p "Native experimental (Flutter / SwiftUI / Compose) — ver cordlang/docs/NATIVE.md"
     p "Mejor DX / LSP incremental"
     p "Docs y skills para IA al día con el codegen"
     p "No tomes el roadmap como garantía de fechas."
