@@ -41,7 +41,7 @@ col gap=24 max-w=720
     p "bind=email — two-way en inputs"
     p "if cond / else — condicionales"
     p "for x in xs key=x.id — listas"
-    p "\#{expr} — interpolación (no {expr} solo)"
+    p "\#{expr} — interpolación (nunca llaves sin # delante)"
     p "link Hi to=/path — enlace de router"
     p "slot — outlet / children"
     p "color=primary — token de theme"
