@@ -1,12 +1,24 @@
-# Shared site footer
+# Site footer — dark/grid style inspired by footer.design (Langchain)
 
-footer py=32 px=24 bg=surfaceMuted
-  row between center max-w=1280
-    col gap=4
-      p "Cordlang" bold class=brand-mark size=sm
-      p "Documentación generada con .cord → React" size=sm muted
-    row gap=16 center
-      link "Guía" to=/guia size=sm
-      link "Templates" to=/templates size=sm
-      link "Ejemplos" to=/ejemplos size=sm
-      link "Roadmap" to=/roadmap size=sm
+footer class=site-footer
+  col max-w=1280 class=site-footer__inner
+    row class=site-footer__grid gap=32
+      col gap=12 class=site-footer__brand
+        p "Cordlang" class=site-footer__mark
+        p "Lenguaje intermedio denso para UI. Un .cord; varios backends." class=site-footer__tag type=body
+        link "Abrir la guía" to=/guia class=site-footer__cta
+      col gap=12 class=site-footer__col
+        p "Docs" class=site-footer__label type=caption
+        link "Instalación" to=/instalacion class=site-footer__link
+        link "Guía práctica" to=/guia class=site-footer__link
+        link "Cheatsheet" to=/cheatsheet class=site-footer__link
+        link "Para IA" to=/ia class=site-footer__link
+      col gap=12 class=site-footer__col
+        p "Explorar" class=site-footer__label type=caption
+        link "Ejemplos" to=/ejemplos class=site-footer__link
+        link "Templates" to=/templates class=site-footer__link
+        link "Mapa React" to=/react class=site-footer__link
+        link "Roadmap" to=/roadmap class=site-footer__link
+    row between center class=site-footer__bar
+      p "Documentación generada con .cord → React" class=site-footer__meta type=caption
+      p "Signal Precision" class=site-footer__meta type=caption

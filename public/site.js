@@ -1,18 +1,43 @@
 /* Lightweight docs helpers: theme, search filter, copy buttons, cord highlight */
 
+function syncThemeSwitch(mode) {
+  document.querySelectorAll(".theme-set-light, .theme-set-dark").forEach((btn) => {
+    const on =
+      (mode === "light" && btn.classList.contains("theme-set-light")) ||
+      (mode === "dark" && btn.classList.contains("theme-set-dark"));
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.classList.toggle("is-active", on);
+  });
+}
+
 function applyTheme(mode) {
   const next = mode === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", next);
+  document.documentElement.style.colorScheme = next;
   try {
     localStorage.setItem("cord-docs-theme", next);
   } catch (_) {}
+  syncThemeSwitch(next);
+}
+
+function resolveInitialTheme() {
+  try {
+    const s = localStorage.getItem("cord-docs-theme");
+    if (s === "dark" || s === "light") return s;
+  } catch (_) {}
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    return "dark";
+  }
+  return "light";
 }
 
 (function initTheme() {
-  try {
-    const s = localStorage.getItem("cord-docs-theme");
-    if (s === "dark" || s === "light") applyTheme(s);
-  } catch (_) {}
+  applyTheme(resolveInitialTheme());
+  const obs = new MutationObserver(() => {
+    const mode = document.documentElement.getAttribute("data-theme") || "light";
+    syncThemeSwitch(mode);
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
 
 function filterSearch(root, query) {
@@ -37,10 +62,16 @@ document.addEventListener("input", (e) => {
 });
 
 document.addEventListener("click", async (e) => {
-  const themeBtn = e.target.closest?.(".theme-toggle");
+  const themeBtn = e.target.closest?.(".theme-toggle, .theme-set-light, .theme-set-dark");
   if (themeBtn) {
-    const cur = document.documentElement.getAttribute("data-theme") || "light";
-    applyTheme(cur === "dark" ? "light" : "dark");
+    if (themeBtn.classList.contains("theme-set-light")) {
+      applyTheme("light");
+    } else if (themeBtn.classList.contains("theme-set-dark")) {
+      applyTheme("dark");
+    } else {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    }
     return;
   }
 

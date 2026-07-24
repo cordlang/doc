@@ -1,19 +1,23 @@
-# Shared site header — brand, nav, search, theme toggle
+# Shared site header — brand, nav, search, theme switcher
 
 state searchOpen=false
 state query=""
 
-header sticky elevate=1 bg=surface class=site-header-inner
-  row between center md:px=24 px=16 py=16 max-w=1280
-    link "Cordlang" to=/ bold type=title class=brand-mark
-    nav
-      row gap=16 center
-        link "Inicio" to=/
-        link "Docs" to=/guia
-        link "Ejemplos" to=/ejemplos
-        link "Templates" to=/templates
-        btn "Buscar" class=icon-btn @click=setSearchOpen(!searchOpen)
-        btn "Tema" class="icon-btn theme-toggle"
+header sticky bg=surface class=site-header-inner
+  row between center md:px=32 px=20 py=14 max-w=1280 class=site-header
+    link "Cordlang" to=/ class=brand-mark
+    row gap=28 center class=site-header__end
+      nav class=site-nav
+        row gap=22 center
+          link "Inicio" to=/ class=site-nav__link
+          link "Docs" to=/guia class=site-nav__link
+          link "Ejemplos" to=/ejemplos class=site-nav__link
+          link "Templates" to=/templates class=site-nav__link
+      row gap=12 center class=site-header__tools
+        btn "Buscar" class=header-tool @click=setSearchOpen(!searchOpen)
+        row class=theme-switch role="group" aria-label="Tema de color"
+          btn "Claro" class="theme-switch__btn theme-toggle theme-set-light"
+          btn "Oscuro" class="theme-switch__btn theme-toggle theme-set-dark"
   if searchOpen
     col class=search-panel gap=8
       input search id=doc-search bind=query placeholder="Buscar en la documentación…"

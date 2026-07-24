@@ -6,9 +6,9 @@ use ../components/CodeSample
 col
   col class=hero-shell
     row gap=48 md:px=32 px=24 md:py=56 py=40 max-w=1280 class="hero-grid page-enter"
-      col gap=28 flex-1 class=hero-copy
+      col flex-1 class=hero-copy
         motion fade
-          stack density=comfortable gap=20
+          stack gap=8 class=hero-copy__stack
             p "Cordlang" class=hero-brand type=caption
             h1 "Un .cord. Varios backends. UI con carácter." class=hero-headline type=display
             p "Lenguaje intermedio denso para interfaces reales: menos ruido que JSX, pensado para humanos y modelos." class=hero-lede type=body
