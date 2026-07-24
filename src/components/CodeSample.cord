@@ -10,5 +10,5 @@ col class=code-chrome gap=0
       p ".cord" class=code-chrome__title
     if text
       btn "Copiar" class=copy-btn data-copy=text
-  col gap=8 p=16 font-mono color=codefg
+  col class=code-chrome__body gap=8 p=16 font-mono
     slot

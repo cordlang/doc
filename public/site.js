@@ -1,4 +1,4 @@
-/* Lightweight docs helpers: theme, search filter, copy buttons */
+/* Lightweight docs helpers: theme, search filter, copy buttons, cord highlight */
 
 function applyTheme(mode) {
   const next = mode === "dark" ? "dark" : "light";
@@ -61,3 +61,123 @@ document.addEventListener("click", async (e) => {
     btn.textContent = "Error";
   }
 });
+
+/* ── Cord / shell syntax highlight for CodeSample lines ── */
+const CORD_KW =
+  /^(def|state|props|computed|if|else|for|in|theme|route|use|layout|slot|fetch|foreign|link|btn|col|row|grid|section|stack|page|motion|icon|chart|span|input|form|aside|main|header|footer|nav|card|h[1-6]|p|img|when|match|key)$/;
+
+function escapeHtml(s) {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function highlightCordLine(raw) {
+  const line = raw ?? "";
+  const trimmed = line.trimStart();
+  if (trimmed.startsWith("#") && !trimmed.startsWith("#{")) {
+    return `<span class="tok-comment">${escapeHtml(line)}</span>`;
+  }
+
+  let out = "";
+  let i = 0;
+  while (i < line.length) {
+    const ch = line[i];
+
+    if (ch === "#" && line[i + 1] === "{") {
+      let j = i + 2;
+      let depth = 1;
+      while (j < line.length && depth > 0) {
+        if (line[j] === "{") depth++;
+        else if (line[j] === "}") depth--;
+        j++;
+      }
+      out += `<span class="tok-interp">${escapeHtml(line.slice(i, j))}</span>`;
+      i = j;
+      continue;
+    }
+
+    if (ch === '"' || ch === "'") {
+      const q = ch;
+      let j = i + 1;
+      while (j < line.length && line[j] !== q) {
+        if (line[j] === "\\") j++;
+        j++;
+      }
+      if (j < line.length) j++;
+      out += `<span class="tok-str">${escapeHtml(line.slice(i, j))}</span>`;
+      i = j;
+      continue;
+    }
+
+    if (ch === "@" && /[A-Za-z]/.test(line[i + 1] || "")) {
+      let j = i + 1;
+      while (j < line.length && /[A-Za-z0-9_-]/.test(line[j])) j++;
+      out += `<span class="tok-event">${escapeHtml(line.slice(i, j))}</span>`;
+      i = j;
+      continue;
+    }
+
+    if (/[A-Za-z_]/.test(ch)) {
+      let j = i + 1;
+      while (j < line.length && /[A-Za-z0-9_-]/.test(line[j])) j++;
+      const word = line.slice(i, j);
+      const next = line[j];
+      if (CORD_KW.test(word)) {
+        out += `<span class="tok-kw">${escapeHtml(word)}</span>`;
+      } else if (next === "=") {
+        out += `<span class="tok-attr">${escapeHtml(word)}</span>`;
+      } else {
+        out += escapeHtml(word);
+      }
+      i = j;
+      continue;
+    }
+
+    if (/[0-9]/.test(ch)) {
+      let j = i + 1;
+      while (j < line.length && /[0-9.]/.test(line[j])) j++;
+      out += `<span class="tok-num">${escapeHtml(line.slice(i, j))}</span>`;
+      i = j;
+      continue;
+    }
+
+    out += escapeHtml(ch);
+    i++;
+  }
+  return out;
+}
+
+function highlightCodeSamples(root = document) {
+  root.querySelectorAll(".code-chrome__body p").forEach((p) => {
+    if (p.dataset.tok === "1") return;
+    if (p.querySelector("span.tok-kw, span.tok-str")) {
+      p.dataset.tok = "1";
+      return;
+    }
+    p.innerHTML = highlightCordLine(p.textContent || "");
+    p.dataset.tok = "1";
+  });
+}
+
+function initCordHighlight() {
+  highlightCodeSamples();
+  const obs = new MutationObserver((muts) => {
+    for (const m of muts) {
+      m.addedNodes.forEach((n) => {
+        if (n.nodeType !== 1) return;
+        if (n.matches?.(".code-chrome__body, .code-chrome") || n.querySelector?.(".code-chrome__body")) {
+          highlightCodeSamples(n);
+        }
+      });
+    }
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initCordHighlight);
+} else {
+  initCordHighlight();
+}

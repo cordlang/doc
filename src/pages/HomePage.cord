@@ -35,16 +35,28 @@ col
       p "React · Svelte · HTML · Vue · Solid" class=backend-rail type=caption
 
   section density=comfortable md:py=48 py=40 px=24 class="section-band home-section"
-    h2 "Explorar" class=section-title type=title
-    col gap=4 class=doc-index
-      link "Instalación" to=/instalacion class=doc-link
-      link "Guía práctica" to=/guia class=doc-link
-      link "Cheatsheet" to=/cheatsheet class=doc-link
-      link "Ejemplos y demos" to=/ejemplos class=doc-link
-      link "Templates Cord" to=/templates class=doc-link
-      link "Mapa React" to=/react class=doc-link
-      link "Contrato para IA" to=/ia class=doc-link
-      link "Roadmap" to=/roadmap class=doc-link
+    stack density=comfortable gap=8 max-w=720
+      h2 "Preguntas frecuentes" class=section-title type=title
+      p "Lo esencial antes de abrir la guía." class=section-lede type=body
+    col class=faq
+      col class=faq-item gap=8
+        h3 "¿Qué es Cordlang?" class=faq-q type=title
+        p "Un lenguaje intermedio denso para UI. Escribes .cord; el compilador emite React, Svelte u otros backends." class=faq-a type=body
+      col class=faq-item gap=8
+        h3 "¿Reemplaza a React o Svelte?" class=faq-q type=title
+        p "No. Compila hacia ellos. Mantienes el ecosistema (Vite, router, npm) con una fuente más corta y chequeable." class=faq-a type=body
+      col class=faq-item gap=8
+        h3 "¿Sirve para agentes e IA?" class=faq-q type=title
+        p "Sí: menos tokens que JSX, check determinista y un contrato explícito en Para IA. Ideal para loops de generación." class=faq-a type=body
+      col class=faq-item gap=8
+        h3 "¿Cómo empiezo en local?" class=faq-q type=title
+        p "Compila el CLI con make, luego cordlang init y cordlang run react. El detalle está en Instalación y en la Guía." class=faq-a type=body
+      col class=faq-item gap=8
+        h3 "¿Hay plantillas listas?" class=faq-q type=title
+        p "Sí: counter, landing, dashboard, form-fetch, docs-shell y ui-kit vía cordlang init --template." class=faq-a type=body
+      col class=faq-item gap=8
+        h3 "¿Qué backends hay hoy?" class=faq-q type=title
+        p "React y Svelte son el camino principal; también HTML preview, Vue, Solid y targets estáticos (email, PDF)." class=faq-a type=body
 
   section density=comfortable center md:py=56 py=40 px=24 class="section-band home-section home-cta-end"
     stack density=comfortable gap=16 center

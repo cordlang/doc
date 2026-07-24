@@ -12,7 +12,6 @@
   --paper: var(--color-bg, #f3f1ec);
   --mesh-a: color-mix(in srgb, var(--signal) 16%, transparent);
   --mesh-b: color-mix(in srgb, #4d7cff 12%, transparent);
-  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   --ease-out: var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
   --dur: var(--duration-slow, 560ms);
 }
@@ -41,8 +40,7 @@ body {
   background-color: var(--color-bg, var(--paper));
   background-image:
     radial-gradient(ellipse 80% 50% at 10% -10%, var(--mesh-a), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 90% 0%, var(--mesh-b), transparent 50%),
-    var(--grain);
+    radial-gradient(ellipse 60% 40% at 90% 0%, var(--mesh-b), transparent 50%);
   background-attachment: fixed;
   font-family: var(--font-sans);
 }
@@ -179,15 +177,6 @@ body {
     linear-gradient(165deg, #0c0f12 0%, #10161c 42%, #0c0f12 100%);
   color: #eef2f0;
   overflow: hidden;
-}
-
-.hero-shell::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--grain);
-  opacity: 0.28;
-  pointer-events: none;
 }
 
 .hero-shell > * {
@@ -447,38 +436,35 @@ body {
   color: var(--signal);
 }
 
-.doc-index {
-  max-width: 36rem;
+.faq {
+  max-width: 42rem;
+  margin-top: 1.5rem;
 }
 
-.doc-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.95rem 0;
+.faq-item {
+  padding: 1.15rem 0;
   border-bottom: 1px solid color-mix(in srgb, #fff 8%, transparent);
-  color: #e8eef2 !important;
-  font-size: 1.1rem;
-  text-decoration: none !important;
-  transition: color 160ms var(--ease-out), padding-left 160ms var(--ease-out);
 }
 
-.doc-link::after {
-  content: "→";
-  color: var(--signal);
-  opacity: 0.55;
-  transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+.faq-item:first-child {
+  border-top: 1px solid color-mix(in srgb, #fff 8%, transparent);
 }
 
-.doc-link:hover {
-  color: #fff !important;
-  padding-left: 0.35rem;
-  text-decoration: none !important;
+.faq-q {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: #fff;
 }
 
-.doc-link:hover::after {
-  opacity: 1;
-  transform: translateX(4px);
+.faq-a {
+  margin: 0;
+  color: #9aa3ad;
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 38rem;
 }
 
 .home-cta-end .section-lede {
@@ -512,6 +498,24 @@ body {
   color: #9aa3ad;
   margin: 0;
 }
+
+.code-chrome__body {
+  color: var(--color-codefg, #d7e0dc);
+}
+
+.code-chrome__body p {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tok-kw { color: #3dffb5; }
+.tok-attr { color: #9ecbff; }
+.tok-event { color: #ffb86b; }
+.tok-str { color: #e6db74; }
+.tok-interp { color: #c3a6ff; }
+.tok-num { color: #f78c6c; }
+.tok-comment { color: #6b7280; font-style: italic; }
 
 .copy-btn {
   font-size: 0.75rem;
