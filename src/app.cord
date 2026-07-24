@@ -5,10 +5,11 @@ theme docs
   accent: "#3DFFB5"
   bg: "#f3f1ec"
   surface: "#fffcf7"
-  surfaceMuted: "#ebe7e0"
+  surface-2: "#ebe7e0"
   text: "#12151a"
   muted: "#5c6570"
   border: "#d9d3c8"
+  on-primary: "#3DFFB5"
   codebg: "#0c0f12"
   codefg: "#d7e0dc"
   radius: 14
@@ -22,6 +23,7 @@ route /instalacion => pages/InstalacionPage layout=docs
 route /guia => pages/GuiaPage layout=docs
 route /cheatsheet => pages/CheatsheetPage layout=docs
 route /ejemplos => pages/EjemplosPage layout=docs
+route /templates => pages/TemplatesPage layout=docs
 route /react => pages/ReactMapaPage layout=docs
 route /ia => pages/ParaIaPage layout=docs
 route /roadmap => pages/RoadmapPage layout=docs

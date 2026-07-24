@@ -2,10 +2,10 @@
 
 use ../components/CodeSample
 
-col gap=24 class=docs-main
-  p "Más / Para IA" size=sm muted
-  h1 "Para IA" size=2xl bold class=brand-mark
-  p "Cordlang está pensado para que los modelos escriban menos UI y un compilador real la expanda a React, Svelte y otros backends."
+section density=comfortable gap=24 class=docs-main
+  p "Más / Para IA" type=caption muted
+  h1 "Para IA" type=title class=brand-mark
+  p "Cordlang está pensado para que los modelos escriban menos UI y un compilador real la expanda a React, Svelte y otros backends." type=body
 
   col gap=8
     h2 "Misión" size=xl bold

@@ -7,5 +7,6 @@ footer py=32 px=24 bg=surfaceMuted
       p "Documentación generada con .cord → React" size=sm muted
     row gap=16 center
       link "Guía" to=/guia size=sm
+      link "Templates" to=/templates size=sm
       link "Ejemplos" to=/ejemplos size=sm
       link "Roadmap" to=/roadmap size=sm

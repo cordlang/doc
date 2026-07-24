@@ -4,6 +4,7 @@
   {"path": "/guia", "title": "Guía práctica", "excerpt": "Sintaxis state props rutas fetch theme demos"},
   {"path": "/cheatsheet", "title": "Cheatsheet", "excerpt": "Referencia rápida declaraciones UI"},
   {"path": "/ejemplos", "title": "Ejemplos", "excerpt": "Catálogo counter fetch hooks demos vivas"},
+  {"path": "/templates", "title": "Templates", "excerpt": "counter landing dashboard form-fetch docs-shell ui-kit init"},
   {"path": "/react", "title": "Mapa React", "excerpt": "Equivalencias Cordlang React hooks"},
   {"path": "/ia", "title": "Para IA", "excerpt": "Contrato do don't para modelos agentes"},
   {"path": "/roadmap", "title": "Roadmap", "excerpt": "Estado del lenguaje próximos pasos"}

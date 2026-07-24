@@ -5,20 +5,22 @@ use ../components/CodeSample
 
 col
   col class=hero-shell
-    row gap=48 px=24 py=56 max-w=1280 class="hero-grid page-enter"
+    row gap=48 md:px=32 px=24 md:py=56 py=40 max-w=1280 class="hero-grid page-enter"
       col gap=28 flex-1 class=hero-copy
-        p "Cordlang" class=hero-brand
-        h1 "Un .cord. Varios backends. UI con carácter." class=hero-headline
-        p "Lenguaje intermedio denso para interfaces reales: menos ruido que JSX, pensado para humanos y modelos." class=hero-lede
-        row gap=12 class=hero-cta
-          link "Leer la guía" to=/guia class=cta-primary
-          link "Instalación" to=/instalacion class=cta-ghost
-      col flex-1 class=live-preview
+        motion fade
+          stack density=comfortable gap=20
+            p "Cordlang" class=hero-brand type=caption
+            h1 "Un .cord. Varios backends. UI con carácter." class=hero-headline type=display
+            p "Lenguaje intermedio denso para interfaces reales: menos ruido que JSX, pensado para humanos y modelos." class=hero-lede type=body
+            row gap=12 class=hero-cta
+              link "Leer la guía" to=/guia class=cta-primary
+              link "Instalación" to=/instalacion class=cta-ghost
+      col flex-1 class=live-preview elevate=2
         row class=live-preview__chrome gap=8
           span " " class=live-preview__dot
           span " " class=live-preview__dot
           span " " class=live-preview__dot
-          p "preview · LiveCounter.cord" class=live-preview__title
+          p "preview · LiveCounter.cord" class=live-preview__title type=caption
         col class=live-preview__body
           LiveCounter label="Señal en vivo"
           CodeSample title="LiveCounter" text="state count=0 / span count / btn + @click=setCount(count + 1)"
@@ -26,24 +28,26 @@ col
             p "span \#{count} class=signal-meter__value"
             p "btn \"+\" @click=setCount(count + 1)"
 
-  col gap=28 px=24 py=56 max-w=1280 class="section-band home-section"
-    col gap=16 max-w=720
-      h2 "El mismo fuente. Destinos reales." class=section-title
-      p "Esta documentación está escrita en Cordlang y compilada a React. No es un mockup: es el compilador usándose a sí mismo." class=section-lede
-      p "React · Svelte · HTML · Vue · Solid" class=backend-rail
+  section density=comfortable md:py=56 py=40 px=24 class="section-band home-section"
+    stack density=comfortable gap=16 max-w=720
+      h2 "El mismo fuente. Destinos reales." class=section-title type=title
+      p "Esta documentación está escrita en Cordlang y compilada a React. No es un mockup: es el compilador usándose a sí mismo." class=section-lede type=body
+      p "React · Svelte · HTML · Vue · Solid" class=backend-rail type=caption
 
-  col gap=20 px=24 py=48 max-w=1280 class="section-band home-section"
-    h2 "Explorar" class=section-title
+  section density=comfortable md:py=48 py=40 px=24 class="section-band home-section"
+    h2 "Explorar" class=section-title type=title
     col gap=4 class=doc-index
       link "Instalación" to=/instalacion class=doc-link
       link "Guía práctica" to=/guia class=doc-link
       link "Cheatsheet" to=/cheatsheet class=doc-link
       link "Ejemplos y demos" to=/ejemplos class=doc-link
+      link "Templates Cord" to=/templates class=doc-link
       link "Mapa React" to=/react class=doc-link
       link "Contrato para IA" to=/ia class=doc-link
       link "Roadmap" to=/roadmap class=doc-link
 
-  col gap=16 center py=56 px=24 class="section-band home-section home-cta-end"
-    h2 "Empieza por la guía" class=section-title
-    p "Sintaxis, estado, rutas y un counter que ya está corriendo arriba." class=section-lede
-    link "Abrir la guía" to=/guia class=cta-primary
+  section density=comfortable center md:py=56 py=40 px=24 class="section-band home-section home-cta-end"
+    stack density=comfortable gap=16 center
+      h2 "Empieza por la guía" class=section-title type=title
+      p "Sintaxis, estado, rutas y un counter que ya está corriendo arriba." class=section-lede type=body
+      link "Abrir la guía" to=/guia class=cta-primary

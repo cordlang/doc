@@ -1,9 +1,9 @@
 # Roadmap — estado y visión
 
-col gap=24 class=docs-main
-  p "Más / Roadmap" size=sm muted
-  h1 "Roadmap" size=2xl bold class=brand-mark
-  p "Resumen en español del norte del proyecto. El detalle vive en cordlang/docs/ROADMAP.md."
+section density=comfortable gap=24 class=docs-main
+  p "Más / Roadmap" type=caption muted
+  h1 "Roadmap" type=title class=brand-mark
+  p "Resumen en español del norte del proyecto. El detalle vive en cordlang/docs/ROADMAP.md." type=body
 
   col gap=8
     h2 "Visión" size=xl bold

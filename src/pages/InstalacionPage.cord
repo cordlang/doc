@@ -2,10 +2,10 @@
 
 use ../components/CodeSample
 
-col gap=24 class=docs-main
-  p "Empezar / Instalación" size=sm muted
-  h1 "Instalación" size=2xl bold class=brand-mark
-  p "Cómo construir el CLI y arrancar un proyecto Cordlang."
+section density=comfortable gap=24 class=docs-main
+  p "Empezar / Instalación" type=caption muted
+  h1 "Instalación" type=title class=brand-mark
+  p "Cómo construir el CLI y arrancar un proyecto Cordlang." type=body
 
   col gap=8
     h2 "Requisitos" size=xl bold

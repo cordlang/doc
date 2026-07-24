@@ -4,10 +4,10 @@ use ../components/CodeSample
 use ../components/LiveCounter
 use ../components/LiveListDemo
 
-col gap=24 class=docs-main
-  p "Referencia / Ejemplos" size=sm muted
-  h1 "Ejemplos" size=2xl bold class=brand-mark
-  p "Catálogo orientativo del repositorio del compilador, con demos vivas en esta página."
+section density=comfortable gap=24 class=docs-main
+  p "Referencia / Ejemplos" type=caption muted
+  h1 "Ejemplos" type=title class=brand-mark
+  p "Catálogo orientativo del repositorio del compilador, con demos vivas en esta página." type=body
 
   col gap=16
     h2 "Demos en esta docs" size=xl bold
@@ -56,4 +56,4 @@ col gap=24 class=docs-main
 
   row between py=16 class=docs-pager
     link "← Cheatsheet" to=/cheatsheet
-    link "Siguiente: Mapa React →" to=/react
+    link "Siguiente: Templates →" to=/templates

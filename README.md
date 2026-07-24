@@ -50,6 +50,7 @@ cordlang.json
 | `/guia` | Guía práctica (+ demos) |
 | `/cheatsheet` | Cheatsheet |
 | `/ejemplos` | Catálogo + demos vivas |
+| `/templates` | Templates Cord (`init --template`) |
 | `/react` | Mapa Cordlang ↔ React |
 | `/ia` | Contrato para modelos / agentes |
 | `/roadmap` | Roadmap resumido |

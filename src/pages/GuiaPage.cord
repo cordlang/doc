@@ -5,10 +5,10 @@ use ../components/DocToc
 use ../components/LiveCounter
 use ../components/LiveListDemo
 
-col gap=24 class=docs-main
-  p "Empezar / Guía" size=sm muted
-  h1 "Guía práctica" size=2xl bold class=brand-mark
-  p "Sintaxis, componentes, estado, rutas y datos. Ejemplos listos para copiar — y demos vivas."
+section density=comfortable gap=24 class=docs-main
+  p "Empezar / Guía" type=caption muted
+  h1 "Guía práctica" type=title class=brand-mark
+  p "Sintaxis, componentes, estado, rutas y datos. Ejemplos listos para copiar — y demos vivas." type=body
   p "Nota: en bloques de ejemplo, \#{expr} muestra la interpolación; en .cord real usa # ASCII." muted
 
   DocToc

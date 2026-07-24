@@ -2,10 +2,10 @@
 
 use ../components/CodeSample
 
-col gap=24 class=docs-main
-  p "Referencia / Cheatsheet" size=sm muted
-  h1 "Cheatsheet" size=2xl bold class=brand-mark
-  p "Referencia de una pantalla. Detalle en la Guía."
+section density=comfortable gap=24 class=docs-main
+  p "Referencia / Cheatsheet" type=caption muted
+  h1 "Cheatsheet" type=title class=brand-mark
+  p "Referencia de una pantalla. Detalle en la Guía." type=body
   p "Nota: \#{expr} en estos ejemplos = interpolación; en .cord real usa # ASCII." muted
 
   col gap=8

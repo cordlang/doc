@@ -1,0 +1,118 @@
+# Templates Cord-nativos — seeds del repo compilador
+
+use ../components/CodeSample
+use ../components/DocToc
+use ../components/LiveCounter
+
+section density=comfortable gap=24 class=docs-main
+  p "Referencia / Templates" type=caption muted
+  h1 "Templates" type=title class=brand-mark
+  p "Plantillas escritas en .cord para arrancar proyectos reales. No son ports de themes React." type=body
+  p "Viven en cordlang/templates/ y se copian con cordlang init --template." muted size=sm
+
+  DocToc
+    link "Crear desde template" to=/templates#crear
+    link "counter" to=/templates#counter
+    link "landing" to=/templates#landing
+    link "dashboard" to=/templates#dashboard
+    link "form-fetch" to=/templates#form-fetch
+    link "docs-shell" to=/templates#docs-shell
+    link "ui-kit" to=/templates#ui-kit
+
+  col gap=12 id=crear
+    h2 "Crear desde template" size=xl bold
+    CodeSample title="init" text="cordlang init my-app --template counter"
+      p "cordlang init my-app --template counter"
+      p "cordlang init my-landing --template landing"
+      p "cordlang init panel --template dashboard"
+      p "cd my-app && cordlang check && cordlang run react"
+    p "También: cordlang init demo -t form-fetch. El CLI copia templates/id/ al destino."
+    p "Alternativa manual: cp -r templates/landing my-landing." muted size=sm
+
+  col gap=12 id=counter class=demo-stage
+    h2 "counter" size=xl bold
+    p "Widget mínimo con state, props tipadas y botones. Ideal para probar el compilador."
+    CodeSample title="Counter" text="def Counter / state count=0 / btn + @click=setCount(count + 1)"
+      p "def Counter"
+      p "  state count=0"
+      p "  props label: string = Counter"
+      p "  col gap=16 p=24 center"
+      p "    h1 \#{label} size=xl bold"
+      p "    span \#{count} size=4xl bold"
+      p "    row gap=8 center"
+      p "      btn - @click=setCount(count - 1) variant=outline"
+      p "      btn + @click=setCount(count + 1) variant=primary"
+    p "Demo en vivo (mismo patrón):"
+    LiveCounter label="templates/counter"
+
+  col gap=12 id=landing class=demo-stage
+    h2 "landing" size=xl bold
+    p "Landing de marketing: hero, CTA, secciones y layout default."
+    CodeSample title="HomePage" text="h1 Ship UI with Cord / btn Get started variant=primary"
+      p "col"
+      p "  section p=48 center gap=16"
+      p "    h1 Ship UI with Cord size=4xl bold"
+      p "    p Dense .cord source → React or Svelte. muted"
+      p "    row gap=12 center"
+      p "      btn Get started variant=primary"
+      p "      btn Docs variant=outline"
+
+  col gap=12 id=dashboard class=demo-stage
+    h2 "dashboard" size=xl bold
+    p "App shell con navegación lateral, Overview y Settings. Base para productos internos."
+    CodeSample title="shell" text="layout shell / aside nav / main slot"
+      p "layout shell"
+      p "  row min-h=screen"
+      p "    aside w=240"
+      p "      link Overview to=/"
+      p "      link Settings to=/settings"
+      p "    main flex-1"
+      p "      slot"
+
+  col gap=12 id=form-fetch class=demo-stage
+    h2 "form-fetch" size=xl bold
+    p "Formulario con bind, action y fetch de JSON estático desde public/."
+    CodeSample title="Contact" text="fetch products = /api/products.json / form action=formAction"
+      p "fetch products = /api/products.json"
+      p "action form = submitForm init=null pending=saving"
+      p "form action=formAction"
+      p "  input email bind=email name=email"
+      p "  btn Enviar variant=primary"
+
+  col gap=12 id=docs-shell class=demo-stage
+    h2 "docs-shell" size=xl bold
+    p "Shell de documentación: header, sidebar y slot. Germen de este mismo sitio."
+    CodeSample title="docs layout" text="layout docs / aside links / main slot"
+      p "layout docs"
+      p "  header sticky"
+      p "    link Cord to=/"
+      p "  row"
+      p "    aside"
+      p "      link Intro to=/"
+      p "      link Guide to=/guide"
+      p "    main"
+      p "      slot"
+
+  col gap=12 id=ui-kit class=demo-stage
+    h2 "ui-kit" size=xl bold
+    p "Paquete local de componentes (Button, Card, Nav). Se añade con cordlang add, no con init."
+    CodeSample title="add" text="cordlang add templates/ui-kit"
+      p "cordlang add templates/ui-kit"
+      p "# → componentes en src/vendor o src/lib"
+    CodeSample title="Button" text="def Button / props label / btn label variant=primary"
+      p "def Button"
+      p "  props label: string = Button"
+      p "  btn \#{label} variant=primary"
+
+  col gap=8
+    h2 "Catálogo rápido" size=xl bold
+    p "counter — state + props tipadas"
+    p "landing — marketing + CTA"
+    p "dashboard — shell con nav"
+    p "form-fetch — forms + JSON"
+    p "docs-shell — layout de docs"
+    p "ui-kit — paquete Button / Card / Nav"
+
+  row between py=16 class=docs-pager
+    link "← Ejemplos" to=/ejemplos
+    link "Siguiente: Mapa React →" to=/react

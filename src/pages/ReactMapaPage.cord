@@ -2,10 +2,10 @@
 
 use ../components/CodeSample
 
-col gap=24 class=docs-main
-  p "Referencia / Mapa React" size=sm muted
-  h1 "Mapa React" size=2xl bold class=brand-mark
-  p "Cordlang no es un subset de JSX: es una capa compacta que se compila a React (hooks, JSX, React Router)."
+section density=comfortable gap=24 class=docs-main
+  p "Referencia / Mapa React" type=caption muted
+  h1 "Mapa React" type=title class=brand-mark
+  p "Cordlang no es un subset de JSX: es una capa compacta que se compila a React (hooks, JSX, React Router)." type=body
 
   col gap=8
     h2 "Componentes" size=xl bold
@@ -57,5 +57,5 @@ col gap=24 class=docs-main
     p "No edites dist/react como fuente de verdad: se regenera."
 
   row between py=16 class=docs-pager
-    link "← Ejemplos" to=/ejemplos
+    link "← Templates" to=/templates
     link "Siguiente: Para IA →" to=/ia

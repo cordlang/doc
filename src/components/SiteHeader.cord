@@ -3,14 +3,15 @@
 state searchOpen=false
 state query=""
 
-header sticky shadow=sm bg=surface class=site-header-inner
-  row between center px=24 py=16 max-w=1280
-    link "Cordlang" to=/ bold size=xl class=brand-mark
+header sticky elevate=1 bg=surface class=site-header-inner
+  row between center md:px=24 px=16 py=16 max-w=1280
+    link "Cordlang" to=/ bold type=title class=brand-mark
     nav
       row gap=16 center
         link "Inicio" to=/
         link "Docs" to=/guia
         link "Ejemplos" to=/ejemplos
+        link "Templates" to=/templates
         btn "Buscar" class=icon-btn @click=setSearchOpen(!searchOpen)
         btn "Tema" class="icon-btn theme-toggle"
   if searchOpen
@@ -20,6 +21,7 @@ header sticky shadow=sm bg=surface class=site-header-inner
       link "Guía — sintaxis estado rutas" to=/guia title="guia sintaxis state rutas props"
       link "Cheatsheet — referencia rápida" to=/cheatsheet title="cheatsheet referencia sintaxis"
       link "Ejemplos — catálogo y demos" to=/ejemplos title="ejemplos demos counter fetch"
+      link "Templates — seeds cord init" to=/templates title="templates counter landing dashboard form docs-shell ui-kit"
       link "Mapa React — equivalencias" to=/react title="react mapa hooks jsx"
       link "Para IA — contrato agentes" to=/ia title="ia agentes modelos contrato"
       link "Roadmap — estado del lenguaje" to=/roadmap title="roadmap estado futuro"

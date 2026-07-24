@@ -1,28 +1,33 @@
-/* Cordlang docs — Signal Precision (polished) */
+/* Cordlang docs — Signal Precision (polished)
+ * Bridges to Cord theme.css tokens (--color-*, --font-sans, --elevate-*, --type-*).
+ */
 
 :root {
-  --font-display: "Syne", "IBM Plex Sans", system-ui, sans-serif;
+  /* Fallbacks; Cord theme.css overrides --color-* / --font-sans / --ease-* when present */
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: "Syne", var(--font-sans), system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --signal: #3dffb5;
-  --ink: #0c0f12;
-  --paper: #f3f1ec;
+  --signal: var(--color-accent, #3dffb5);
+  --ink: var(--color-primary, #0c0f12);
+  --paper: var(--color-bg, #f3f1ec);
   --mesh-a: color-mix(in srgb, var(--signal) 16%, transparent);
   --mesh-b: color-mix(in srgb, #4d7cff 12%, transparent);
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur: 560ms;
+  --ease-out: var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+  --dur: var(--duration-slow, 560ms);
 }
 
 [data-theme="dark"] {
   --color-bg: #0c0f12;
   --color-surface: #14181e;
+  --color-surface-2: #1a2028;
   --color-surfaceMuted: #1a2028;
   --color-text: #eef2f0;
   --color-muted: #9aa3ad;
   --color-border: #2a323c;
   --color-primary: #3dffb5;
   --color-accent: #3dffb5;
+  --color-on-primary: #0c0f12;
   --color-codebg: #080a0c;
   --color-codefg: #d7e0dc;
   --paper: #0c0f12;
@@ -418,8 +423,9 @@ body {
 
 .section-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--type-title-weight, 700);
+  font-size: var(--type-title-size, clamp(1.5rem, 3vw, 2rem));
+  line-height: var(--type-title-leading, 1.2);
   letter-spacing: -0.035em;
   color: #fff;
   margin: 0;
