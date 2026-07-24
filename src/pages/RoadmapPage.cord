@@ -1,0 +1,60 @@
+# Roadmap — estado y visión
+
+col gap=24 max-w=720
+  p "Más / Roadmap" size=sm muted
+  h1 "Roadmap" size=2xl bold
+  p "Resumen en español del norte del proyecto. El detalle vive en cordlang/docs/ROADMAP.md."
+
+  col gap=8
+    h2 "Visión" size=xl bold
+    p "Una sola fuente .cord (multi-archivo) → IR canónico → backends:"
+    p "React → dist/react (Vite + React Router)"
+    p "Svelte 5 → dist/svelte (Vite + runes)"
+    p "HTML → preview nativo en el CLI"
+    p "Futuro cercano: playground WASM real, registry remoto de paquetes, native Flutter"
+    p "Ya en CLI: Vue, Solid, email, PDF, Next, SvelteKit, cordlang add, init --template"
+
+  col gap=8
+    h2 "Ya funciona" size=xl bold
+    p "Sintaxis indentada, tags, attrs, eventos @"
+    p "Componentes def / body-only por archivo"
+    p "props / state / computed"
+    p "if / else / for + key="
+    p "Interpolación \#{expr}"
+    p "Módulos use / import / rutas por path"
+    p "layout + slot"
+    p "route (SPA)"
+    p "theme tokens → CSS vars"
+    p "fetch, forms action, context"
+    p "DX: check, fmt, symbols, goto, --watch, --check"
+    p "Backends React, Svelte, Vue y Solid con scaffolds Vite"
+    p "Email HTML estático y PDF (HTML + conversión externa)"
+    p "Meta Next / SvelteKit (wrap SPA)"
+    p "cordlang init --template · cordlang add (paquetes locales)"
+
+  col gap=8
+    h2 "Éxito de producto" size=xl bold
+    p "Un monorepo de app en Cordlang puede:"
+    p "cordlang run — preview instantáneo"
+    p "cordlang run react — app React lista para producción"
+    p "cordlang run svelte — app Svelte lista para producción"
+    p "con el mismo src/**/*.cord y sin reescribir la UI."
+
+  col gap=8
+    h2 "Próximos frentes (alto nivel)" size=xl bold
+    p "Mapa Svelte dedicado — pendiente (hoy el foco del sitio es React)"
+    p "Paridad de features entre backends"
+    p "Playground WASM en el navegador (hoy: stub + CLI)"
+    p "Registry remoto de paquetes .cord"
+    p "Native experimental (Flutter / SwiftUI / Compose) — ver cordlang/docs/NATIVE.md"
+    p "Mejor DX / LSP incremental"
+    p "Docs y skills para IA al día con el codegen"
+    p "No tomes el roadmap como garantía de fechas."
+
+  col gap=8
+    h2 "Este sitio" size=xl bold
+    p "La documentación en español se mantiene como app Cordlang en el repo doc — dogfooding del compilador."
+
+  row between py=16
+    link "← Para IA" to=/ia
+    link "Inicio" to=/

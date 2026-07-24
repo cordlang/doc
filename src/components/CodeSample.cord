@@ -1,0 +1,9 @@
+# Presentational code / command sample block
+
+props title=""
+
+col gap=8
+  if title
+    p "#{title}" bold size=sm muted
+  col gap=8 p=16 bg=codebg rounded=12 font-mono color=codefg
+    slot

@@ -1,0 +1,52 @@
+# Catálogo de ejemplos del repo compilador
+
+use ../components/CodeSample
+
+col gap=24 max-w=720
+  p "Referencia / Ejemplos" size=sm muted
+  h1 "Ejemplos" size=2xl bold
+  p "Catálogo orientativo del repositorio del compilador (cordlang). No se duplica aquí el código fuente."
+
+  col gap=8
+    h2 "Cómo compilar un ejemplo" size=xl bold
+    CodeSample
+      p "cordlang compile examples/counter.cord --backend react"
+      p "cordlang compile examples/counter.cord --backend svelte"
+      p "cordlang compile examples/counter.cord --ir"
+
+  col gap=8
+    h2 "Archivos sueltos (examples/)" size=xl bold
+    p "counter.cord — def, state, props, botones, interpolación"
+    p "interp.cord — casos límite de interpolación"
+    p "routes.cord — boceto de routing"
+    p "shop.cord — UI tipo tienda"
+    p "react_hooks.cord — contexto, effects, superficie de hooks"
+    p "react_advanced.cord — patrones React avanzados"
+    p "phase_b_lazy_head.cord — rutas lazy + título de documento"
+    p "fetch_form.cord — fetch + form action + bind"
+    p "phase_d_hooks.cord — hooks avanzados React"
+    p "phase_e_svelte.cord — store, await, snippet, use:, transition"
+    p "svelte_ctx_params.cord — contexto + params :id"
+    p "public/api/products.json — JSON estático para demos de fetch"
+
+  col gap=8
+    h2 "Demo multi-archivo (my-app/)" size=xl bold
+    p "src/app.cord — theme + routes"
+    p "src/layouts/default.cord — shell + slot"
+    p "src/pages/* — pantallas"
+    p "src/components/* — Counter, ProductCard"
+    p "public/ — assets estáticos"
+    CodeSample title="Desde my-app/"
+      p "../cordlang check"
+      p "../cordlang run"
+      p "../cordlang run react --check"
+      p "../cordlang symbols"
+      p "../cordlang goto Counter"
+
+  col gap=8
+    h2 "Fixtures golden (tests/fixtures/)" size=xl bold
+    p "Usados por CI para snapshots de codegen: basic_counter, if_for, interp, routes_simple, nested_routes, react_phase_d, svelte_phase_e, unknown_comp (debe fallar en check)."
+
+  row between py=16
+    link "← Cheatsheet" to=/cheatsheet
+    link "Siguiente: Mapa React →" to=/react

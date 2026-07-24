@@ -1,0 +1,17 @@
+# Sidebar navigation — grouped like ryunix sections
+# Active route highlight deferred (no NavLink in Cord yet)
+
+col gap=24
+  col gap=8
+    p "Empezar" size=sm bold muted
+    link "Instalación" to=/instalacion
+    link "Guía" to=/guia
+  col gap=8
+    p "Referencia" size=sm bold muted
+    link "Cheatsheet" to=/cheatsheet
+    link "Ejemplos" to=/ejemplos
+    link "Mapa React" to=/react
+  col gap=8
+    p "Más" size=sm bold muted
+    link "Para IA" to=/ia
+    link "Roadmap" to=/roadmap

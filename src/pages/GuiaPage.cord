@@ -1,0 +1,99 @@
+# Guía práctica de Cordlang (adaptada a UI)
+
+use ../components/CodeSample
+
+col gap=24 max-w=720
+  p "Empezar / Guía" size=sm muted
+  h1 "Guía práctica" size=2xl bold
+  p "Sintaxis, componentes, estado, rutas y datos. Ejemplos listos para copiar."
+  p "Nota: en bloques de ejemplo, \#{expr} muestra la interpolación; en .cord real usa # ASCII." muted
+
+  col gap=8
+    h2 "Forma del proyecto" size=xl bold
+    CodeSample
+      p "my-app/"
+      p "  cordlang.json"
+      p "  public/"
+      p "  src/"
+      p "    app.cord             # theme + layout + routes"
+      p "    layouts/default.cord"
+      p "    pages/*.cord"
+      p "    components/*.cord"
+    p "app.cord debe quedarse fino: solo cablea el shell y las rutas."
+
+  col gap=8
+    h2 "Componente con state y props" size=xl bold
+    CodeSample
+      p "def Counter"
+      p "  state count=0"
+      p "  props label=Counter"
+      p "  col gap=16 p=24 center"
+      p "    h1 \#{label} size=2xl bold"
+      p "    p Count: \#{count}"
+      p "    row gap=8 center"
+      p "      btn - @click=setCount(count - 1) variant=outline"
+      p "      span \#{count} size=4xl bold"
+      p "      btn + @click=setCount(count + 1) variant=primary"
+    p "state x=0 → useState / $state + helper setX. \#{expr} interpola. @click son eventos. La indentación define hijos."
+
+  col gap=8
+    h2 "Archivo body-only" size=xl bold
+    p "Si el archivo se llama Counter.cord, el nombre del componente es Counter y no hace falta def."
+    CodeSample
+      p "state count=0"
+      p "props label="
+      p "col gap=8 center p=16"
+      p "  p Count: \#{count} size=lg"
+      p "  btn + @click=setCount(count + 1) variant=primary"
+
+  col gap=8
+    h2 "Condicionales y listas" size=xl bold
+    CodeSample
+      p "if showHint"
+      p "  p \"Pista: haz click\" muted"
+      p "for item in items key=item.id"
+      p "  row gap=8 center"
+      p "    span \#{item.name} bold"
+      p "    btn Elegir @click=selectItem(item.id) variant=outline"
+
+  col gap=8
+    h2 "Theme" size=xl bold
+    CodeSample
+      p "theme docs"
+      p "  primary: #0f766e"
+      p "  bg: #fafaf9"
+      p "  text: #1c1917"
+      p "  muted: #44403c"
+      p "  radius: 10"
+    p "Se emite como variables CSS. Usa color=primary en tags cuando el backend mapea tokens."
+
+  col gap=8
+    h2 "Multi-archivo: rutas y layout" size=xl bold
+    CodeSample title="src/app.cord"
+      p "theme docs"
+      p "  primary: #0f766e"
+      p "use layouts/docs"
+      p "route / => pages/HomePage"
+      p "route /guia => pages/GuiaPage"
+    CodeSample title="layout + slot"
+      p "layout docs"
+      p "  header ..."
+      p "  main"
+      p "    slot"
+    p "use path carga un módulo. route declara la URL y carga la página. layout + slot es el shell."
+
+  col gap=8
+    h2 "Fetch y formularios" size=xl bold
+    CodeSample
+      p "fetch products = /api/products.json"
+      p "if productsLoading"
+      p "  p Cargando..."
+      p "if productsError"
+      p "  p Error al cargar"
+      p "if products"
+      p "  p Listo"
+    p "Pon JSON bajo public/. Para forms: action form = submitForm pending=saving y bind= en inputs."
+
+  row between py=16
+    link "← Instalación" to=/instalacion
+    link "Siguiente: Cheatsheet →" to=/cheatsheet

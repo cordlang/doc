@@ -1,0 +1,9 @@
+# Shared site header — brand + primary nav
+
+header sticky z=40 shadow=sm bg=surface
+  row between center px=24 py=16 max-w=1280
+    link "Cordlang" to=/ bold size=xl color=primary
+    nav
+      row gap=24 center
+        link "Inicio" to=/
+        link "Docs" to=/guia

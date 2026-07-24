@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  doc-react:
+    name: Check + React build (dogfood)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout doc
+        uses: actions/checkout@v4
+        with:
+          path: doc
+
+      - name: Checkout cordlang
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/cordlang
+          path: cordlang
+
+      - name: Install toolchain
+        run: sudo apt-get update && sudo apt-get install -y build-essential
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build cordlang CLI
+        working-directory: cordlang
+        run: make -j"$(nproc)"
+
+      - name: cordlang check
+        working-directory: doc
+        run: ../cordlang/cordlang check
+
+      - name: cordlang run react --check
+        working-directory: doc
+        run: ../cordlang/cordlang run react --check
