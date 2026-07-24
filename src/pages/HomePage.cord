@@ -28,14 +28,14 @@ col
             p "span \#{count} class=signal-meter__value"
             p "btn \"+\" @click=setCount(count + 1)"
 
-  section density=comfortable md:py=56 py=40 px=24 class="section-band home-section"
-    stack density=comfortable gap=16 max-w=720
+  section density=comfortable md:py=56 py=40 px=24 class="section-band home-section home-section--measure"
+    stack density=comfortable gap=16
       h2 "El mismo fuente. Destinos reales." class=section-title type=title
       p "Esta documentación está escrita en Cordlang y compilada a React. No es un mockup: es el compilador usándose a sí mismo." class=section-lede type=body
       p "React · Svelte · HTML · Vue · Solid" class=backend-rail type=caption
 
-  section density=comfortable md:py=48 py=40 px=24 class="section-band home-section"
-    stack density=comfortable gap=8 max-w=720
+  section density=comfortable md:py=48 py=40 px=24 class="section-band home-section home-section--measure"
+    stack density=comfortable gap=8
       h2 "Preguntas frecuentes" class=section-title type=title
       p "Lo esencial antes de abrir la guía." class=section-lede type=body
     col class=faq

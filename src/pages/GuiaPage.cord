@@ -81,8 +81,8 @@ section density=comfortable gap=24 class=docs-main
       p "  primary: #0c0f12"
       p "  accent: #3DFFB5"
       p "  bg: #f3f1ec"
-      p "  text: #12151a"
-      p "  muted: #5c6570"
+      p "  text: #0c0f12"
+      p "  muted: #3a434f"
       p "  radius: 14"
     p "Se emite como variables CSS. Usa color=primary en tags cuando el backend mapea tokens."
 

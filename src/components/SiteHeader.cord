@@ -3,21 +3,23 @@
 state searchOpen=false
 state query=""
 
-header sticky bg=surface class=site-header-inner
-  row between center md:px=32 px=20 py=14 max-w=1280 class=site-header
-    link "Cordlang" to=/ class=brand-mark
-    row gap=28 center class=site-header__end
+header sticky class=site-header-inner
+  row between center class=site-header
+    link to=/ class=brand-lockup
+      img src="/logo.svg" alt="Cordlang" class=brand-logo
+      span "Cordlang" class=brand-mark
+    row center class=site-header__end
       nav class=site-nav
-        row gap=22 center
+        row center class=site-nav__list
           link "Inicio" to=/ class=site-nav__link
           link "Docs" to=/guia class=site-nav__link
           link "Ejemplos" to=/ejemplos class=site-nav__link
           link "Templates" to=/templates class=site-nav__link
-      row gap=12 center class=site-header__tools
-        btn "Buscar" class=header-tool @click=setSearchOpen(!searchOpen)
+      row center class=site-header__tools
+        btn "Buscar" type=button class=header-tool @click=setSearchOpen(!searchOpen)
         row class=theme-switch role="group" aria-label="Tema de color"
-          btn "Claro" class="theme-switch__btn theme-toggle theme-set-light"
-          btn "Oscuro" class="theme-switch__btn theme-toggle theme-set-dark"
+          btn "Claro" type=button class="theme-switch__btn theme-toggle theme-set-light"
+          btn "Oscuro" type=button class="theme-switch__btn theme-toggle theme-set-dark"
   if searchOpen
     col class=search-panel gap=8
       input search id=doc-search bind=query placeholder="Buscar en la documentación…"

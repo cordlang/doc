@@ -4,7 +4,9 @@ footer class=site-footer
   col max-w=1280 class=site-footer__inner
     row class=site-footer__grid gap=32
       col gap=12 class=site-footer__brand
-        p "Cordlang" class=site-footer__mark
+        link to=/ class=site-footer__lockup
+          img src="/logo.svg" alt="Cordlang" class=site-footer__logo
+          p "Cordlang" class=site-footer__mark
         p "Lenguaje intermedio denso para UI. Un .cord; varios backends." class=site-footer__tag type=body
         link "Abrir la guía" to=/guia class=site-footer__cta
       col gap=12 class=site-footer__col

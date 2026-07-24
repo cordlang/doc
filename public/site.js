@@ -1,5 +1,50 @@
 /* Lightweight docs helpers: theme, search filter, copy buttons, cord highlight */
 
+const THEME_VARS = {
+  light: {
+    "--color-bg": "#f3f1ec",
+    "--color-surface": "#fffcf7",
+    "--color-surface-2": "#ebe7e0",
+    "--color-surfaceMuted": "#ebe7e0",
+    "--color-text": "#0c0f12",
+    "--color-muted": "#3a434f",
+    "--color-border": "#c4bdb0",
+    "--color-primary": "#0c0f12",
+    "--color-accent": "#3DFFB5",
+    "--color-on-primary": "#3DFFB5",
+    "--color-codebg": "#0c0f12",
+    "--color-codefg": "#d7e0dc",
+    "--signal-ink": "#0a6b52",
+    "--focus-ring": "#0c0f12",
+    "--focus-ring-soft": "color-mix(in srgb, #3DFFB5 55%, transparent)",
+    "--selection-bg": "#3DFFB5",
+    "--selection-fg": "#0c0f12",
+    "--paper": "#f3f1ec",
+    "--ink": "#0c0f12",
+  },
+  dark: {
+    "--color-bg": "#0c0f12",
+    "--color-surface": "#14181e",
+    "--color-surface-2": "#1a2028",
+    "--color-surfaceMuted": "#1a2028",
+    "--color-text": "#eef2f0",
+    "--color-muted": "#a8b0b8",
+    "--color-border": "#2a323c",
+    "--color-primary": "#3DFFB5",
+    "--color-accent": "#3DFFB5",
+    "--color-on-primary": "#0c0f12",
+    "--color-codebg": "#080a0c",
+    "--color-codefg": "#d7e0dc",
+    "--signal-ink": "#3DFFB5",
+    "--focus-ring": "#3DFFB5",
+    "--focus-ring-soft": "color-mix(in srgb, #3DFFB5 35%, transparent)",
+    "--selection-bg": "#3DFFB5",
+    "--selection-fg": "#0c0f12",
+    "--paper": "#0c0f12",
+    "--ink": "#0c0f12",
+  },
+};
+
 function syncThemeSwitch(mode) {
   document.querySelectorAll(".theme-set-light, .theme-set-dark").forEach((btn) => {
     const on =
@@ -8,12 +53,19 @@ function syncThemeSwitch(mode) {
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.classList.toggle("is-active", on);
   });
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", mode === "dark" ? "#0c0f12" : "#f3f1ec");
 }
 
 function applyTheme(mode) {
   const next = mode === "dark" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", next);
-  document.documentElement.style.colorScheme = next;
+  const root = document.documentElement;
+  root.setAttribute("data-theme", next);
+  root.style.colorScheme = next;
+  const vars = THEME_VARS[next];
+  Object.keys(vars).forEach((k) => {
+    root.style.setProperty(k, vars[k]);
+  });
   try {
     localStorage.setItem("cord-docs-theme", next);
   } catch (_) {}
@@ -33,6 +85,7 @@ function resolveInitialTheme() {
 
 (function initTheme() {
   applyTheme(resolveInitialTheme());
+  // Re-sync when React mounts the switcher buttons
   const obs = new MutationObserver(() => {
     const mode = document.documentElement.getAttribute("data-theme") || "light";
     syncThemeSwitch(mode);
@@ -61,9 +114,11 @@ document.addEventListener("input", (e) => {
   if (panel) filterSearch(panel, t.value);
 });
 
-document.addEventListener("click", async (e) => {
+document.addEventListener("click", (e) => {
   const themeBtn = e.target.closest?.(".theme-toggle, .theme-set-light, .theme-set-dark");
   if (themeBtn) {
+    e.preventDefault();
+    e.stopPropagation();
     if (themeBtn.classList.contains("theme-set-light")) {
       applyTheme("light");
     } else if (themeBtn.classList.contains("theme-set-dark")) {
@@ -79,18 +134,21 @@ document.addEventListener("click", async (e) => {
   if (!btn) return;
   const text = btn.getAttribute("data-copy") || "";
   if (!text) return;
-  try {
-    await navigator.clipboard.writeText(text);
-    btn.setAttribute("data-copied", "true");
-    const prev = btn.textContent;
-    btn.textContent = "Copiado";
-    setTimeout(() => {
-      btn.textContent = prev || "Copiar";
-      btn.removeAttribute("data-copied");
-    }, 1400);
-  } catch (_) {
-    btn.textContent = "Error";
-  }
+  e.preventDefault();
+  (async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.setAttribute("data-copied", "true");
+      const prev = btn.textContent;
+      btn.textContent = "Copiado";
+      setTimeout(() => {
+        btn.textContent = prev || "Copiar";
+        btn.removeAttribute("data-copied");
+      }, 1400);
+    } catch (_) {
+      btn.textContent = "Error";
+    }
+  })();
 });
 
 /* ── Cord / shell syntax highlight for CodeSample lines ── */

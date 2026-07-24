@@ -1,8 +1,20 @@
-# Static assets
+# Static assets (`public/`)
 
-Files here are copied into `dist/react/public` (and other backends) on
-`cordlang run`, and served at the site root by Vite.
+Copied into the React app as `/…` when you run `cordlang run react`.
 
-- `site.css` — Signal Precision atmosphere, motion, dark theme
-- `site.js` — theme toggle, search filter, copy-to-clipboard
-- `search-index.json` — index for the docs search panel
+## Brand (Signal Precision)
+
+| File | Use |
+|------|-----|
+| `logo.svg` | Mark vector (favicon SVG + UI) |
+| `logo.png` | Mark raster 512 |
+| `logo-wordmark.svg` | Mark + wordmark (claro) |
+| `logo-wordmark-dark.svg` | Mark + wordmark (oscuro) |
+| `favicon.ico` | Browser tab |
+| `favicon-16.png` / `favicon-32.png` | Fallback sizes |
+| `apple-touch-icon.png` | iOS home screen |
+| `icon-192.png` / `icon-512.png` | PWA / Android |
+| `og.png` | Open Graph / social (1200×630) |
+| `site.webmanifest` | PWA manifest |
+
+Also: `site.css`, `site.js`, `search-index.json`.
