@@ -1,5 +1,22 @@
 /* Lightweight docs helpers: theme, search filter, copy buttons, cord highlight */
 
+/** site.css is linked in <head> before Vite CSS — move it last so focus/chrome win. */
+function ensureSiteCssLast() {
+  const link = document.querySelector('link[href="/site.css"], link[href="site.css"]');
+  if (link && link.parentNode) {
+    link.parentNode.appendChild(link);
+  }
+}
+ensureSiteCssLast();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", ensureSiteCssLast);
+} else {
+  ensureSiteCssLast();
+}
+requestAnimationFrame(ensureSiteCssLast);
+setTimeout(ensureSiteCssLast, 50);
+setTimeout(ensureSiteCssLast, 300);
+
 const THEME_VARS = {
   light: {
     "--color-bg": "#f3f1ec",
@@ -16,7 +33,6 @@ const THEME_VARS = {
     "--color-codefg": "#d7e0dc",
     "--signal-ink": "#0a6b52",
     "--focus-ring": "#0a6b52",
-    "--focus-gap": "#f3f1ec",
     "--selection-bg": "#3DFFB5",
     "--selection-fg": "#0c0f12",
     "--paper": "#f3f1ec",
@@ -37,7 +53,6 @@ const THEME_VARS = {
     "--color-codefg": "#d7e0dc",
     "--signal-ink": "#3DFFB5",
     "--focus-ring": "#3DFFB5",
-    "--focus-gap": "#0c0f12",
     "--selection-bg": "#3DFFB5",
     "--selection-fg": "#0c0f12",
     "--paper": "#0c0f12",
