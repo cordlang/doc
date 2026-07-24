@@ -28,38 +28,97 @@ col
             p "span \#{count} class=signal-meter__value"
             p "btn \"+\" @click=setCount(count + 1)"
 
-  section density=comfortable md:py=56 py=40 px=24 class="section-band home-section home-section--measure"
-    stack density=comfortable gap=16
+  section density=comfortable md:py=48 py=36 px=24 class="section-band home-section home-section--measure"
+    stack density=comfortable gap=12 center class=home-features__intro
       h2 "El mismo fuente. Destinos reales." class=section-title type=title
-      p "Esta documentación está escrita en Cordlang y compilada a React. No es un mockup: es el compilador usándose a sí mismo." class=section-lede type=body
-      p "React · Svelte · HTML · Vue · Solid" class=backend-rail type=caption
+      p "Un .cord multi-archivo compila a varios backends. Esta documentación es dogfood: escrita en Cordlang y emitida a React." class=section-lede type=body
+
+  section density=comfortable md:py=56 py=40 px=24 class="section-band home-section home-band"
+    row gap=40 class=home-band__inner
+      col flex-1 gap=14 class=home-band__copy
+        p "Lenguaje" class=home-band__eyebrow type=caption
+        h2 "Sintaxis densa para UI real." class=home-band__title type=title
+        p "Escribes menos que JSX: estado, rutas y composición en un solo idioma legible por humanos y modelos." class=home-band__lede type=body
+        col gap=6 class=home-band__list
+          p "state · props · computed" class=home-feature__line type=body
+          p "if / for · bind · fetch · forms" class=home-feature__line type=body
+          p "route · layout · slot · theme" class=home-feature__line type=body
+          p "def componentes · use módulos · context" class=home-feature__line type=body
+        link "Abrir la guía" to=/guia class=home-features__link
+      col flex-1 class=home-band__media
+        col class="feature-frame feature-frame--lang" aria-hidden=true
+          p "preview · lenguaje" class=feature-frame__label type=caption
+
+  section density=comfortable md:py=56 py=40 px=24 class="section-band home-section home-band home-band--flip"
+    row gap=40 class=home-band__inner
+      col flex-1 class=home-band__media
+        col class="feature-frame feature-frame--backends" aria-hidden=true
+          p "preview · backends" class=feature-frame__label type=caption
+      col flex-1 gap=14 class=home-band__copy
+        p "Backends" class=home-band__eyebrow type=caption
+        h2 "Un fuente. Varios destinos." class=home-band__title type=title
+        p "React y Svelte son el camino principal; el mismo árbol .cord también alimenta Vue, Solid, HTML y targets estáticos." class=home-band__lede type=body
+        col gap=6 class=home-band__list
+          p "React · Svelte — scaffolds Vite" class=home-feature__line type=body
+          p "Vue · Solid · HTML preview" class=home-feature__line type=body
+          p "Email HTML y PDF estático" class=home-feature__line type=body
+          p "Meta Next / SvelteKit (wrap SPA)" class=home-feature__line type=body
+        p "React · Svelte · HTML · Vue · Solid · Email · PDF" class=backend-rail type=caption
+
+  section density=comfortable md:py=56 py=40 px=24 class="section-band home-section home-band"
+    row gap=40 class=home-band__inner
+      col flex-1 gap=14 class=home-band__copy
+        p "Plantillas" class=home-band__eyebrow type=caption
+        h2 "Arranca con seeds reales." class=home-band__title type=title
+        p "Plantillas escritas en .cord — no ports de themes React. Se copian con init --template o cordlang add." class=home-band__lede type=body
+        col gap=6 class=home-band__list
+          p "counter — state mínimo" class=home-feature__line type=body
+          p "landing · dashboard · form-fetch" class=home-feature__line type=body
+          p "docs-shell — germen de este sitio" class=home-feature__line type=body
+          p "ui-kit vía cordlang add" class=home-feature__line type=body
+        link "Ver templates" to=/templates class=home-features__link
+      col flex-1 class=home-band__media
+        col class="feature-frame feature-frame--templates" aria-hidden=true
+          p "preview · templates" class=feature-frame__label type=caption
+
+  section density=comfortable md:py=56 py=40 px=24 class="section-band home-section home-band home-band--flip"
+    row gap=40 class=home-band__inner
+      col flex-1 class=home-band__media
+        col class="feature-frame feature-frame--ai" aria-hidden=true
+          p "preview · dx / ia" class=feature-frame__label type=caption
+      col flex-1 gap=14 class=home-band__copy
+        p "DX e IA" class=home-band__eyebrow type=caption
+        h2 "Chequeable. Listo para agentes." class=home-band__title type=title
+        p "Menos tokens que JSX, check determinista y un contrato explícito para modelos. El ecosistema Vite / npm se mantiene." class=home-band__lede type=body
+        col gap=6 class=home-band__list
+          p "check · fmt · symbols · --watch" class=home-feature__line type=body
+          p "check --json para loops de IA" class=home-feature__line type=body
+          p "Contrato en Para IA + skills del repo" class=home-feature__line type=body
+          p "Vite, router y npm intactos" class=home-feature__line type=body
+        row gap=16 class=home-features__links
+          link "Para IA" to=/ia class=home-features__link
+          link "Roadmap" to=/roadmap class=home-features__link
 
   section density=comfortable md:py=48 py=40 px=24 class="section-band home-section home-section--measure"
     stack density=comfortable gap=8
       h2 "Preguntas frecuentes" class=section-title type=title
       p "Lo esencial antes de abrir la guía." class=section-lede type=body
     col class=faq
-      col class=faq-item gap=8
-        h3 "¿Qué es Cordlang?" class=faq-q type=title
+      details class=faq-item
+        summary "¿Qué es Cordlang?" class=faq-q
         p "Un lenguaje intermedio denso para UI. Escribes .cord; el compilador emite React, Svelte u otros backends." class=faq-a type=body
-      col class=faq-item gap=8
-        h3 "¿Reemplaza a React o Svelte?" class=faq-q type=title
+      details class=faq-item
+        summary "¿Reemplaza a React o Svelte?" class=faq-q
         p "No. Compila hacia ellos. Mantienes el ecosistema (Vite, router, npm) con una fuente más corta y chequeable." class=faq-a type=body
-      col class=faq-item gap=8
-        h3 "¿Sirve para agentes e IA?" class=faq-q type=title
+      details class=faq-item
+        summary "¿Sirve para agentes e IA?" class=faq-q
         p "Sí: menos tokens que JSX, check determinista y un contrato explícito en Para IA. Ideal para loops de generación." class=faq-a type=body
-      col class=faq-item gap=8
-        h3 "¿Cómo empiezo en local?" class=faq-q type=title
+      details class=faq-item
+        summary "¿Cómo empiezo en local?" class=faq-q
         p "Compila el CLI con make, luego cordlang init y cordlang run react. El detalle está en Instalación y en la Guía." class=faq-a type=body
-      col class=faq-item gap=8
-        h3 "¿Hay plantillas listas?" class=faq-q type=title
+      details class=faq-item
+        summary "¿Hay plantillas listas?" class=faq-q
         p "Sí: counter, landing, dashboard, form-fetch, docs-shell y ui-kit vía cordlang init --template." class=faq-a type=body
-      col class=faq-item gap=8
-        h3 "¿Qué backends hay hoy?" class=faq-q type=title
+      details class=faq-item
+        summary "¿Qué backends hay hoy?" class=faq-q
         p "React y Svelte son el camino principal; también HTML preview, Vue, Solid y targets estáticos (email, PDF)." class=faq-a type=body
-
-  section density=comfortable center md:py=56 py=40 px=24 class="section-band home-section home-cta-end"
-    stack density=comfortable gap=16 center
-      h2 "Empieza por la guía" class=section-title type=title
-      p "Sintaxis, estado, rutas y un counter que ya está corriendo arriba." class=section-lede type=body
-      link "Abrir la guía" to=/guia class=cta-primary
