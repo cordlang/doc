@@ -1,9 +1,25 @@
-# Shared site header — brand + primary nav
+# Shared site header — brand, nav, search, theme toggle
 
-header sticky shadow=sm bg=surface
+state searchOpen=false
+state query=""
+
+header sticky shadow=sm bg=surface class=site-header-inner
   row between center px=24 py=16 max-w=1280
-    link "Cordlang" to=/ bold size=xl color=primary
+    link "Cordlang" to=/ bold size=xl class=brand-mark
     nav
-      row gap=24 center
+      row gap=16 center
         link "Inicio" to=/
         link "Docs" to=/guia
+        link "Ejemplos" to=/ejemplos
+        btn "Buscar" class=icon-btn @click=setSearchOpen(!searchOpen)
+        btn "Tema" class="icon-btn theme-toggle"
+  if searchOpen
+    col class=search-panel gap=8
+      input search id=doc-search bind=query placeholder="Buscar en la documentación…"
+      link "Instalación — build del CLI" to=/instalacion title="instalacion build cli make"
+      link "Guía — sintaxis estado rutas" to=/guia title="guia sintaxis state rutas props"
+      link "Cheatsheet — referencia rápida" to=/cheatsheet title="cheatsheet referencia sintaxis"
+      link "Ejemplos — catálogo y demos" to=/ejemplos title="ejemplos demos counter fetch"
+      link "Mapa React — equivalencias" to=/react title="react mapa hooks jsx"
+      link "Para IA — contrato agentes" to=/ia title="ia agentes modelos contrato"
+      link "Roadmap — estado del lenguaje" to=/roadmap title="roadmap estado futuro"

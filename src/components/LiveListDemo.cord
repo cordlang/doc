@@ -1,0 +1,16 @@
+# Live if/select demo for Guía / Ejemplos
+
+state showHint=true
+state selected="—"
+
+col gap=16 class=demo-stage
+  row gap=8 between center
+    p "Condicional + selección" bold
+    btn "Toggle pista" @click=setShowHint(!showHint) class=chip
+  if showHint
+    p "Elige una señal. El estado vive en .cord." muted size=sm
+  row gap=8 class=chip-row
+    btn "Alpha" @click=setSelected("Alpha") class=chip
+    btn "Beta" @click=setSelected("Beta") class=chip
+    btn "Gamma" @click=setSelected("Gamma") class=chip
+  p "Seleccionado: #{selected}" size=sm bold

@@ -1,10 +1,10 @@
-# Marketing shell — no docs sidebar (Home)
+# Marketing shell — dark chrome for showcase home
 
 use ../components/SiteHeader
 use ../components/SiteFooter
 
 layout default
-  col min-h=screen
+  col min-h=screen class=home-chrome
     SiteHeader
     main flex-1
       slot

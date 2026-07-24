@@ -3,11 +3,14 @@
 Sitio de documentación oficial escrito en **Cordlang** y generado a **React**.
 Todo el contenido visible está en español; la fuente de verdad es `src/**/*.cord` (no editar `dist/`).
 
+Dirección visual: **Signal Precision** (tinta + acento `#3DFFB5`, tipografías Syne / IBM Plex). Atmósfera y motion en `public/site.css` + helpers en `public/site.js`.
+
 ## Notas de backends (2026)
 
-Además de React (foco de este sitio), el CLI hermano `../cordlang` ya emite **Vue 3**, **Solid**, **email** HTML estático y **PDF** (HTML + herramienta externa), más meta **Next** / **SvelteKit**. Detalle en `../cordlang/docs/` (`VUE.md`, `SOLID.md`, `EMAIL.md`, …).
+**Contrato default:** React / Svelte / HTML preview.  
+Además, el CLI emite **Vue 3**, **Solid**, **email**, **PDF**, y meta **Next** / **SvelteKit** como destinos **experimentales** (no el foco IA). Detalle en `../cordlang/docs/`.
 
-Ecosistema reciente: `cordlang init --template <id>`, `cordlang add` (paquetes locales), playground stub WASM.
+Playground WASM: stub (`PLAYGROUND.md`) — aplazado.
 
 ## Requisitos
 
@@ -21,18 +24,20 @@ src/
   app.cord                 # theme + layout + routes
   layouts/docs.cord        # shell con sidebar
   components/
-    DocNav.cord            # navegación
-    CodeSample.cord        # bloques de ejemplo
+    SiteHeader.cord        # nav + buscar + tema
+    SiteFooter.cord
+    DocNav.cord            # sidebar (NavLink / aria-current)
+    DocToc.cord            # TOC on-page
+    CodeSample.cord        # chrome + copiar
+    LiveCounter.cord       # demo state
+    LiveListDemo.cord      # demo if/select
   pages/
-    HomePage.cord
-    InstalacionPage.cord
-    GuiaPage.cord
-    CheatsheetPage.cord
-    EjemplosPage.cord
-    ReactMapaPage.cord
-    ParaIaPage.cord
-    RoadmapPage.cord
+    HomePage.cord          # showcase / hero
+    …
 public/
+  site.css                 # atmósfera, motion, dark theme
+  site.js                  # tema, búsqueda, copy
+  search-index.json
 cordlang.json
 ```
 
@@ -40,11 +45,11 @@ cordlang.json
 
 | Ruta | Página |
 |------|--------|
-| `/` | Inicio |
+| `/` | Inicio (showcase) |
 | `/instalacion` | Instalación |
-| `/guia` | Guía práctica |
+| `/guia` | Guía práctica (+ demos) |
 | `/cheatsheet` | Cheatsheet |
-| `/ejemplos` | Catálogo de ejemplos |
+| `/ejemplos` | Catálogo + demos vivas |
 | `/react` | Mapa Cordlang ↔ React |
 | `/ia` | Contrato para modelos / agentes |
 | `/roadmap` | Roadmap resumido |
@@ -78,6 +83,7 @@ npm run dev
 - **Comillas en strings:** `"say \"hi\""` ya funciona (lexer unescape). Prefiere ejemplos sin comillas anidadas cuando se pueda.
 - **Nombres con punto:** `"build.bat"` es texto literal (no expresión JS).
 - **`slot`:** en layouts → outlet de router; en componentes (`CodeSample`) → `children`.
+- **Clases CSS del sitio:** `class=hero-shell` (una clase) o `class="a b"` (varias). No uses bool attrs inventados (`reveal` solo).
 - **No edites `dist/`** como fuente de verdad.
 
 ## Scaffold / meta HTML
@@ -87,10 +93,13 @@ En `cordlang.json` puedes fijar:
 - `lang` — atributo `html lang` (este sitio usa `"es"`)
 - `title` — `<title>` (si falta, se usa `name`)
 
-El scaffold React envuelve la app en `ErrorBoundary`.
+El scaffold React envuelve la app en `ErrorBoundary`, carga fuentes Google y enlaza `/site.css` + `/site.js` desde `public/`.
 
-## Limitaciones UX documentadas
+## UX del sitio
 
-- **Nav activa** (`aria-current` / `NavLink`): diferida — Cord aún no expone un primitivo de link activo; el sidebar lista rutas sin resaltar la actual.
+- **Nav activa:** `link` emite `NavLink` (React) con `aria-current="page"`.
+- **Dark mode:** botón Tema en el header (`site.js` + `[data-theme=dark]`).
+- **Búsqueda:** panel en header; filtrado client-side.
+- **CodeSample:** botón Copiar vía `data-copy` + `site.js`.
 - **Mapa Svelte:** diferido; ver Roadmap. Este sitio documenta el backend React.
-- **Responsive:** el scaffold apila `aside` bajo ~768px; el header sticky usa `z-40`.
+- **Responsive:** el scaffold apila `aside` bajo ~768px; header sticky con `z-index`.

@@ -1,6 +1,11 @@
 # Shared site footer
 
-footer py=24 px=24 bg=surfaceMuted
+footer py=32 px=24 bg=surfaceMuted
   row between center max-w=1280
-    p "Sitio generado con Cordlang → React" size=sm muted
-    link "Guía práctica" to=/guia size=sm
+    col gap=4
+      p "Cordlang" bold class=brand-mark size=sm
+      p "Documentación generada con .cord → React" size=sm muted
+    row gap=16 center
+      link "Guía" to=/guia size=sm
+      link "Ejemplos" to=/ejemplos size=sm
+      link "Roadmap" to=/roadmap size=sm

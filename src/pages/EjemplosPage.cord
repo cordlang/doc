@@ -1,15 +1,22 @@
 # Catálogo de ejemplos del repo compilador
 
 use ../components/CodeSample
+use ../components/LiveCounter
+use ../components/LiveListDemo
 
-col gap=24 max-w=720
+col gap=24 class=docs-main
   p "Referencia / Ejemplos" size=sm muted
-  h1 "Ejemplos" size=2xl bold
-  p "Catálogo orientativo del repositorio del compilador (cordlang). No se duplica aquí el código fuente."
+  h1 "Ejemplos" size=2xl bold class=brand-mark
+  p "Catálogo orientativo del repositorio del compilador, con demos vivas en esta página."
+
+  col gap=16
+    h2 "Demos en esta docs" size=xl bold
+    LiveCounter label="Ejemplos · Counter"
+    LiveListDemo
 
   col gap=8
     h2 "Cómo compilar un ejemplo" size=xl bold
-    CodeSample
+    CodeSample title="CLI" text="cordlang compile examples/counter.cord --backend react"
       p "cordlang compile examples/counter.cord --backend react"
       p "cordlang compile examples/counter.cord --backend svelte"
       p "cordlang compile examples/counter.cord --ir"
@@ -36,7 +43,7 @@ col gap=24 max-w=720
     p "src/pages/* — pantallas"
     p "src/components/* — Counter, ProductCard"
     p "public/ — assets estáticos"
-    CodeSample title="Desde my-app/"
+    CodeSample title="Desde my-app/" text="../cordlang check && ../cordlang run react --check"
       p "../cordlang check"
       p "../cordlang run"
       p "../cordlang run react --check"
@@ -47,6 +54,6 @@ col gap=24 max-w=720
     h2 "Fixtures golden (tests/fixtures/)" size=xl bold
     p "Usados por CI para snapshots de codegen: basic_counter, if_for, interp, routes_simple, nested_routes, react_phase_d, svelte_phase_e, unknown_comp (debe fallar en check)."
 
-  row between py=16
+  row between py=16 class=docs-pager
     link "← Cheatsheet" to=/cheatsheet
     link "Siguiente: Mapa React →" to=/react

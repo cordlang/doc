@@ -1,5 +1,4 @@
-# Sidebar navigation — grouped like ryunix sections
-# Active route highlight deferred (no NavLink in Cord yet)
+# Sidebar navigation — NavLink emits aria-current
 
 col gap=24
   col gap=8
