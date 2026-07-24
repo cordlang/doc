@@ -5,3 +5,12 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+credentials.json

@@ -1,20 +1,20 @@
 # Roadmap — estado y visión
 
-col gap=24 max-w=720
-  p "Más / Roadmap" size=sm muted
-  h1 "Roadmap" size=2xl bold
-  p "Resumen en español del norte del proyecto. El detalle vive en cordlang/docs/ROADMAP.md."
+section density=comfortable gap=32 class=docs-main
+  p "Más / Roadmap" type=caption muted
+  h1 "Roadmap" type=title class=brand-mark
+  p "Norte: IR para vibecode e IA (ahorro de tokens). Detalle en cordlang/docs/ROADMAP.md — si choca con ‘otro framework’, gana el contrato IA." type=body
 
-  col gap=8
+  col gap=16
     h2 "Visión" size=xl bold
-    p "Una sola fuente .cord (multi-archivo) → IR canónico → backends:"
-    p "React → dist/react (Vite + React Router)"
-    p "Svelte 5 → dist/svelte (Vite + runes)"
+    p "Optimizado para agentes: .cord denso → check / analyze → IR → backends."
+    p "React → dist/react (Vite + React Router) — contrato default"
+    p "Svelte 5 → dist/svelte (Vite + runes) — contrato default"
     p "HTML → preview nativo en el CLI"
-    p "Futuro cercano: playground WASM real, registry remoto de paquetes, native Flutter"
-    p "Ya en CLI: Vue, Solid, email, PDF, Next, SvelteKit, cordlang add, init --template"
+    p "Meta / experimental (no foco IA): Vue, Solid, email, PDF, Next, SvelteKit"
+    p "Futuro: playground WASM, registry remoto, native Flutter — detrás del loop IA"
 
-  col gap=8
+  col gap=16
     h2 "Ya funciona" size=xl bold
     p "Sintaxis indentada, tags, attrs, eventos @"
     p "Componentes def / body-only por archivo"
@@ -26,13 +26,12 @@ col gap=24 max-w=720
     p "route (SPA)"
     p "theme tokens → CSS vars"
     p "fetch, forms action, context"
-    p "DX: check, fmt, symbols, goto, --watch, --check"
-    p "Backends React, Svelte, Vue y Solid con scaffolds Vite"
-    p "Email HTML estático y PDF (HTML + conversión externa)"
-    p "Meta Next / SvelteKit (wrap SPA)"
+    p "DX IA: check --json, analyze, ai context|doctor, skills"
+    p "Backends React, Svelte + Vue/Solid (scaffolds Vite)"
+    p "Email HTML / PDF y meta Next / Kit (no contrato IA default)"
     p "cordlang init --template · cordlang add (paquetes locales)"
 
-  col gap=8
+  col gap=16
     h2 "Éxito de producto" size=xl bold
     p "Un monorepo de app en Cordlang puede:"
     p "cordlang run — preview instantáneo"
@@ -40,21 +39,21 @@ col gap=24 max-w=720
     p "cordlang run svelte — app Svelte lista para producción"
     p "con el mismo src/**/*.cord y sin reescribir la UI."
 
-  col gap=8
+  col gap=16
     h2 "Próximos frentes (alto nivel)" size=xl bold
     p "Mapa Svelte dedicado — pendiente (hoy el foco del sitio es React)"
     p "Paridad de features entre backends"
     p "Playground WASM en el navegador (hoy: stub + CLI)"
     p "Registry remoto de paquetes .cord"
     p "Native experimental (Flutter / SwiftUI / Compose) — ver cordlang/docs/NATIVE.md"
-    p "Mejor DX / LSP incremental"
-    p "Docs y skills para IA al día con el codegen"
+    p "Loop IA residual: traps check + LSP + preview honest (prioridad sobre más backends)"
+    p "Docs y skills densos para IA — menos tokens de contexto"
     p "No tomes el roadmap como garantía de fechas."
 
-  col gap=8
+  col gap=16
     h2 "Este sitio" size=xl bold
-    p "La documentación en español se mantiene como app Cordlang en el repo doc — dogfooding del compilador."
+    p "Docs en español como app Cordlang — dogfood del compilador y del contrato vibecode/IA."
 
-  row between py=16
+  row between py=16 class=docs-pager
     link "← Para IA" to=/ia
     link "Inicio" to=/

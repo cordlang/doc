@@ -1,0 +1,12 @@
+# Live counter — signal meter (product-feeling demo)
+
+state count=0
+props label="Señal"
+
+col gap=20 class=signal-meter center
+  p "#{label}" class=signal-meter__label
+  span "#{count}" class=signal-meter__value
+  row gap=10 center
+    btn "−" @click=setCount(count - 1) class=signal-btn
+    btn "Reset" @click=setCount(0) class="signal-btn signal-btn--ghost"
+    btn "+" @click=setCount(count + 1) class="signal-btn signal-btn--primary"

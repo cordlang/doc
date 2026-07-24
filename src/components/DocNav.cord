@@ -1,17 +1,17 @@
-# Sidebar navigation — grouped like ryunix sections
-# Active route highlight deferred (no NavLink in Cord yet)
+# Sidebar navigation — NavLink emits aria-current
 
-col gap=24
+col gap=24 density=comfortable
   col gap=8
-    p "Empezar" size=sm bold muted
+    p "Empezar" type=caption bold muted
     link "Instalación" to=/instalacion
     link "Guía" to=/guia
   col gap=8
-    p "Referencia" size=sm bold muted
+    p "Referencia" type=caption bold muted
     link "Cheatsheet" to=/cheatsheet
     link "Ejemplos" to=/ejemplos
+    link "Templates" to=/templates
     link "Mapa React" to=/react
   col gap=8
-    p "Más" size=sm bold muted
+    p "Más" type=caption bold muted
     link "Para IA" to=/ia
     link "Roadmap" to=/roadmap

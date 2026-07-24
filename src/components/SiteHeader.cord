@@ -1,9 +1,34 @@
-# Shared site header — brand + primary nav
+# Shared site header — brand, nav, search, theme switcher
 
-header sticky z=40 shadow=sm bg=surface
-  row between center px=24 py=16 max-w=1280
-    link "Cordlang" to=/ bold size=xl color=primary
-    nav
-      row gap=24 center
-        link "Inicio" to=/
-        link "Docs" to=/guia
+state searchOpen=false
+
+header sticky class=site-header-inner
+  row between center class=site-header
+    link to=/ class=brand-lockup
+      img src="/logo.svg" alt="Cordlang" class=brand-logo
+      span "Cordlang" class=brand-mark
+    row center class=site-header__end
+      nav class=site-nav
+        row center class=site-nav__list
+          link "Inicio" to=/ class=site-nav__link
+          link "Docs" to=/guia class=site-nav__link
+          link "Ejemplos" to=/ejemplos class=site-nav__link
+          link "Templates" to=/templates class=site-nav__link
+      row center class=site-header__tools
+        btn "Buscar" type=button class=header-tool @click=setSearchOpen(!searchOpen)
+        row class=theme-switch role="group" aria-label="Tema de color"
+          btn "Claro" type=button class="theme-switch__btn theme-toggle theme-set-light"
+          btn "Oscuro" type=button class="theme-switch__btn theme-toggle theme-set-dark"
+  if searchOpen
+    col class=search-panel gap=8
+      input search id=doc-search placeholder="Buscar en la documentación…"
+      col class=search-panel__results
+        link "Instalación — build del CLI" to=/instalacion title="instalacion build cli make cordlang"
+        link "Guía — sintaxis estado rutas" to=/guia title="guia sintaxis state rutas props demos"
+        link "Cheatsheet — referencia rápida" to=/cheatsheet title="cheatsheet referencia sintaxis"
+        link "Ejemplos — catálogo y demos" to=/ejemplos title="ejemplos demos counter fetch"
+        link "Templates — seeds cord init" to=/templates title="templates counter landing dashboard form docs-shell ui-kit init"
+        link "Mapa React — equivalencias" to=/react title="react mapa hooks jsx"
+        link "Para IA — vibecode tokens agentes" to=/ia title="ia agentes vibecode tokens contrato"
+        link "Roadmap — estado del lenguaje" to=/roadmap title="roadmap estado futuro"
+      p "Sin resultados" class=search-empty id=doc-search-empty

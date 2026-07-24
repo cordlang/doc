@@ -1,4 +1,4 @@
-# Docs shell — sidebar + content (ryunix-like structure)
+# Docs shell — sidebar + content
 
 use ../components/SiteHeader
 use ../components/SiteFooter
@@ -7,9 +7,9 @@ use ../components/DocNav
 layout docs
   col min-h=screen
     SiteHeader
-    row flex-1 max-w=1280
-      aside sticky w=240 px=16 py=24 bg=surfaceMuted
+    row flex-1 max-w=1280 class=docs-shell-main
+      aside sticky top=16 w=240 px=16 py=24 class=docs-aside
         DocNav
-      main px=32 py=24 flex-1
+      main px=32 py=40 flex-1 class=page-enter
         slot
     SiteFooter

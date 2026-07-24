@@ -1,17 +1,19 @@
-# Entry: theme + layouts + routes
+# Entry: Signal Precision theme + layouts + routes
 
 theme docs
-  primary: "#0f766e"
-  accent: "#0d9488"
-  bg: "#fafaf9"
-  surface: "#ffffff"
-  surfaceMuted: "#f5f5f4"
-  text: "#1c1917"
-  muted: "#57534e"
-  border: "#e7e5e4"
-  codebg: "#1c1917"
-  codefg: "#e7e5e4"
-  radius: 12
+  primary: "#0c0f12"
+  accent: "#3DFFB5"
+  bg: "#f3f1ec"
+  surface: "#fffcf7"
+  surface-2: "#ebe7e0"
+  text: "#0c0f12"
+  muted: "#3a434f"
+  border: "#c4bdb0"
+  on-primary: "#3DFFB5"
+  codebg: "#0c0f12"
+  codefg: "#d7e0dc"
+  radius: 14
+  font: "IBM Plex Sans"
 
 use layouts/default
 use layouts/docs
@@ -21,6 +23,7 @@ route /instalacion => pages/InstalacionPage layout=docs
 route /guia => pages/GuiaPage layout=docs
 route /cheatsheet => pages/CheatsheetPage layout=docs
 route /ejemplos => pages/EjemplosPage layout=docs
+route /templates => pages/TemplatesPage layout=docs
 route /react => pages/ReactMapaPage layout=docs
 route /ia => pages/ParaIaPage layout=docs
 route /roadmap => pages/RoadmapPage layout=docs
