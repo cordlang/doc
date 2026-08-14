@@ -1,11 +1,16 @@
 [
-  {"path": "/", "title": "Inicio", "excerpt": "Cordlang showcase UI compacta multi-backend"},
-  {"path": "/instalacion", "title": "Instalación", "excerpt": "Build del CLI make cmake primeros comandos"},
-  {"path": "/guia", "title": "Guía práctica", "excerpt": "Sintaxis state props rutas fetch theme demos"},
-  {"path": "/cheatsheet", "title": "Cheatsheet", "excerpt": "Referencia rápida declaraciones UI"},
+  {"path": "/", "title": "Inicio", "excerpt": "Una fuente Official ESM React Svelte Vue Runix lenguaje"},
+  {"path": "/instalacion", "title": "Instalación", "excerpt": "build.bat make cordlang run esm react svelte vue"},
+  {"path": "/guia", "title": "Guía práctica", "excerpt": "Sintaxis state props rutas fetch theme demos Language 1.0"},
+  {"path": "/preview", "title": "Preview ESM", "excerpt": "cordlang run módulos ES nativos sin Node HMR build esm"},
+  {"path": "/cheatsheet", "title": "Cheatsheet", "excerpt": "Referencia rápida declaraciones UI CLI official"},
   {"path": "/ejemplos", "title": "Ejemplos", "excerpt": "Catálogo counter fetch hooks demos vivas"},
   {"path": "/templates", "title": "Templates", "excerpt": "counter landing dashboard form-fetch docs-shell ui-kit init"},
-  {"path": "/react", "title": "Mapa React", "excerpt": "Equivalencias Cordlang React hooks"},
-  {"path": "/ia", "title": "Para IA", "excerpt": "Contrato do don't para modelos agentes"},
-  {"path": "/roadmap", "title": "Roadmap", "excerpt": "Estado del lenguaje próximos pasos"}
+  {"path": "/backends", "title": "Backends", "excerpt": "Official ESM React Svelte Vue experimental solid next kit"},
+  {"path": "/react", "title": "Mapa React", "excerpt": "Equivalencias Cordlang React hooks Official"},
+  {"path": "/svelte", "title": "Mapa Svelte", "excerpt": "Svelte 5 runes $state $derived Official"},
+  {"path": "/vue", "title": "Mapa Vue", "excerpt": "Vue 3 Official script setup vue-router no Nuxt"},
+  {"path": "/runix", "title": "Runix", "excerpt": "Framework producto SEO runtime no es backend CLI"},
+  {"path": "/ia", "title": "Para IA", "excerpt": "AI_CONTEXT contrato do don't agentes check --json"},
+  {"path": "/roadmap", "title": "Roadmap", "excerpt": "Language 1.0 M11 WASM Official Vue cerrar playground"}
 ]

@@ -8,7 +8,7 @@ use ../components/LiveListDemo
 section density=comfortable gap=32 class=docs-main
   p "Empezar / Guía" type=caption muted
   h1 "Guía práctica" type=title class=brand-mark
-  p "Sintaxis densa (pocos tokens) para vibecode e IA: componentes, estado, rutas y datos. Ejemplos listos para copiar — y demos vivas." type=body
+  p "Sintaxis densa para vibecode e IA. Cordlang es el lenguaje; Runix es el framework. Maps: React, Svelte, Vue. Preview default: cordlang run (ESM)." type=body
   p "Nota: en bloques de ejemplo, \#{expr} muestra la interpolación; en .cord real usa # ASCII. Contrato agentes: Para IA." muted
 
   DocToc
@@ -19,6 +19,7 @@ section density=comfortable gap=32 class=docs-main
     link "Theme" to=/guia#theme
     link "Rutas y layout" to=/guia#rutas
     link "Fetch" to=/guia#fetch
+    link "Preview ESM" to=/preview
 
   col gap=16 id=forma
     h2 "Forma del proyecto" size=xl bold
@@ -76,14 +77,14 @@ section density=comfortable gap=32 class=docs-main
 
   col gap=16 id=theme
     h2 "Theme" size=xl bold
-    CodeSample title="Theme" text="theme docs / primary #0c0f12 / accent #3DFFB5"
+    CodeSample title="Theme" text="theme docs / primary #eaeaea / accent #ffcc00"
       p "theme docs"
-      p "  primary: #0c0f12"
-      p "  accent: #3DFFB5"
-      p "  bg: #f3f1ec"
-      p "  text: #0c0f12"
-      p "  muted: #3a434f"
-      p "  radius: 14"
+      p "  primary: #eaeaea"
+      p "  accent: #ffcc00"
+      p "  bg: #050505"
+      p "  text: #eaeaea"
+      p "  muted: #858585"
+      p "  radius: 0"
     p "Se emite como variables CSS. Usa color=primary en tags cuando el backend mapea tokens."
 
   col gap=16 id=rutas

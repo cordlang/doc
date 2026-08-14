@@ -1,0 +1,47 @@
+# Mapa Cordlang ↔ Svelte 5
+
+use ../components/CodeSample
+
+section density=comfortable gap=32 class=docs-main
+  p "Mapas Official / Svelte" type=caption muted
+  h1 "Mapa Svelte" type=title class=brand-mark
+  p "Cordlang no es un subset de Svelte. Compila a Svelte 5 runes + Vite + Tailwind + hash router. Official." type=body
+
+  col gap=16
+    h2 "Uso" size=xl bold
+    CodeSample
+      p "cordlang run svelte"
+      p "cd dist/svelte && npm install && npm run dev"
+      p "cordlang run svelte --check"
+
+  col gap=16
+    h2 "Estado y runes" size=xl bold
+    p "state n=0 → let n = $state(0) + helper setN"
+    p "props title= → let props = $props()"
+    p "computed x= → let x = $derived(...)"
+    p "effect → $effect · layoutEffect → $effect.pre"
+    p "ref el → $state + bind:this"
+    p "store n = 0 → writable legacy; preferir runes"
+
+  col gap=16
+    h2 "UI" size=xl bold
+    p "@click= → onclick / on:"
+    p "bind=x → bind:value"
+    p "if / for → bloques if / each de Svelte"
+    p "use=tooltip · transition=fade · in= / out= — attrs solo Svelte"
+    p "No escribas $state ni markup Svelte dentro de .cord."
+
+  col gap=16
+    h2 "App" size=xl bold
+    p "route + layout/slot → hash router + slot"
+    p "context / provide / ctx → setContext / getContext"
+    p "link to= → ancla del router emitido"
+
+  col gap=16
+    h2 "Qué no asumir" size=xl bold
+    p "No es SvelteKit SSR. sveltekit es un wrap meta, no paridad de file-routing."
+    p "No edites dist/svelte como fuente."
+
+  row between py=16 class=docs-pager
+    link "← React" to=/react
+    link "Siguiente: Vue →" to=/vue

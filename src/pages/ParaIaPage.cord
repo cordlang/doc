@@ -3,62 +3,59 @@
 use ../components/CodeSample
 
 section density=comfortable gap=32 class=docs-main
-  p "Más / Para IA" type=caption muted
+  p "Producto / Para IA" type=caption muted
   h1 "Para IA" type=title class=brand-mark
-  p "Norte del proyecto: vibecoding e IA con el menor gasto de tokens posible. .cord denso → check determinista → backends reales. Sin LLM en compile." type=body
+  p "Norte: vibecode + agentes con el menor gasto de tokens. .cord denso → check determinista → Official ESM/React/Svelte/Vue. Sin LLM en compile. Si otra doc choca, gana AI_CONTEXT.md." type=body
 
   col gap=16
-    h2 "Por qué Cordlang (para modelos)" size=xl bold
-    p "Menos tokens que JSX/Svelte por la misma UI — prompts, contexto y diffs más baratos."
-    p "Superficie pequeña y estable: schema + check atrapan alucinaciones antes de tocar dist/."
-    p "Un fuente para React y Svelte; no reescribir frameworks en el prompt."
-    p "Si otra doc prioriza amplitud de backends o ‘otro React’, ignóralo: el contrato IA manda."
+    h2 "Cordlang vs Runix" size=xl bold
+    p "Cordlang (este repo) = lenguaje + compilador. Los agentes escriben .cord."
+    p "Runix = framework de producto (SEO, runtime, deploy). No es un --backend del CLI."
+    p "Official emit (run / react / svelte / vue) es interop y preview, no el framework."
 
   col gap=16
     h2 "Misión" size=xl bold
-    p "1. Preferir archivos .cord, no JSX/Svelte/HTML crudo (salvo que pidan solo un backend)."
-    p "2. Mantener fuentes densas y válidas — cada línea de ceremonia cuesta tokens."
-    p "3. Apps multi-página: app.cord + pages/ + components/ + layouts/."
-    p "4. Pensar en React y Svelte a la vez cuando sea posible (mismo .cord)."
-    p "5. Tras editar: cordlang check (mejor --json para agentes)."
+    p "1. Escribir .cord, no JSX/Svelte/Vue crudo (salvo que el usuario lo prohíba)."
+    p "2. Fuentes densas y válidas — cada línea de ceremonia cuesta tokens."
+    p "3. Multi-página: app.cord + pages/ + components/ + layouts/."
+    p "4. Tras editar: cordlang check (mejor --json)."
+    p "5. Preview loop: cordlang run — ESM nativo, sin Node."
+
+  col gap=16
+    h2 "Sintaxis no negociable" size=xl bold
+    p "\#{count} — nunca llaves solas estilo JSX"
+    p "@click=setN(n+1) — nunca onClick= / className="
+    p "state n=0 + setN(...) — nunca useState en la fuente"
+    p "props t: string = — nunca interfaces TypeScript"
+    p "for x in xs key=x.id — nunca .map"
+    p "link Home to=/ — nunca Link de React"
 
   col gap=16
     h2 "Hacer" size=xl bold
     p "Indentación para jerarquía bajo col / row"
-    p "state / props / computed — no useState en la fuente"
-    p "\#{expr} para texto (en .cord real: # ASCII) — nunca llaves sin # como en JSX"
-    p "@event=handler — no onClick="
-    p "setX para actualizar estado"
-    p "if / for … key= — no && ni .map en .cord"
-    p "route + módulos multi-archivo"
-    p "link … to=/path — no Link de React"
-    p "bind=field en inputs"
-    p "fetch x = /api/...json con UI Loading/Error"
-    p "theme para tokens de diseño"
-    p "context / provide / ctx para datos compartidos"
-    p "purpose / importance opcionales (vocabulario en schema/attrs.json)"
-    p "cordlang check / check --json / analyze / ai doctor"
-    p "Apuntar a cordlang run react|svelte (y meta next|sveltekit si aplica)"
+    p "if / for … key= · bind=field · fetch x = /api.json"
+    p "theme, context / provide / ctx"
+    p "purpose / importance opcionales (schema/attrs.json)"
+    p "presets en cordlang.json: icons, motion, charts — no imports de framework"
+    p "cordlang check / analyze / ai context|doctor"
+    p "Apuntar a cordlang run y run react|svelte|vue"
 
   col gap=16
     h2 "No hacer" size=xl bold
-    p "Emitir JSX/TSX grande como fuente principal (quema tokens y salta el check)"
-    p "Inventar keywords que no estén en la docs"
-    p "Usar className= / onClick= dentro de .cord"
-    p "Confundir action= de forms con use= de elementos (Svelte)"
-    p "Asumir RSC completo o file routing Kit más allá del MVP meta documentado"
-    p "Escribir tipos TypeScript dentro de .cord"
-    p "Meter 500 líneas en app.cord — partir archivos"
-    p "Editar a mano dist/** como verdad"
-    p "Meter LLM en el path de compile"
-    p "Priorizar Vue/Solid/email/PDF/Next/Kit sobre el loop IA (son meta / experimental)"
+    p "Emitir JSX grande como fuente principal"
+    p "Inventar keywords que no estén en SPEC / schema"
+    p "Asumir RSC, SSR Kit o file-routing meta"
+    p "Editar dist/** como verdad"
+    p "Meter LLM en compile"
+    p "Priorizar Solid/email/PDF/Next/Kit sobre el loop Official"
+    p "Tratar Cordlang como el framework — eso es Runix"
 
   col gap=16
     h2 "Patrón mínimo" size=xl bold
     CodeSample
       p "def Counter"
       p "  state count=0"
-      p "  props label=Counter"
+      p "  props label: string = Counter"
       p "  col gap=16 p=24 center"
       p "    h1 \#{label} size=2xl bold purpose=content"
       p "    span \#{count} size=4xl bold purpose=status"
@@ -68,15 +65,12 @@ section density=comfortable gap=32 class=docs-main
 
   col gap=16
     h2 "Recursos en el repo compilador" size=xl bold
-    p "docs/AI_CONTEXT.md — contrato compacto (empezar aquí; ahorra tokens de contexto)"
+    p "docs/AI_CONTEXT.md — contrato compacto (empezar aquí)"
     p "docs/AI.md — contrato do/don't completo"
+    p "docs/AI_WORKFLOW.md — flujo de trabajo"
     p "docs/schema/attrs.json — tags/attrs machine-readable"
-    p "AGENTS.md — brief para agentes de código"
-    p "skills/write-cord/ — skill portable write-cord"
-    p "skills/fix-cord-check/ — reparar desde check --json"
-    p ".cursor/rules/cordlang.mdc — mirror Cursor para *.cord"
-    p ".github/copilot-instructions.md — brief Copilot"
+    p "AGENTS.md · skills/write-cord · skills/fix-cord-check"
 
   row between py=16 class=docs-pager
-    link "← Mapa React" to=/react
+    link "← Runix" to=/runix
     link "Siguiente: Roadmap →" to=/roadmap

@@ -1,34 +1,35 @@
-# Shared site header — brand, nav, search, theme switcher
+# Shared site header — editorial masthead
 
 state searchOpen=false
 
 header sticky class=site-header-inner
   row between center class=site-header
     link to=/ class=brand-lockup
-      img src="/logo.svg" alt="Cordlang" class=brand-logo
-      span "Cordlang" class=brand-mark
+      img src="/logo.png" alt="Cordlang" class=brand-logo
+      span "cordlang" class=brand-mark
     row center class=site-header__end
       nav class=site-nav
         row center class=site-nav__list
-          link "Inicio" to=/ class=site-nav__link
-          link "Docs" to=/guia class=site-nav__link
-          link "Ejemplos" to=/ejemplos class=site-nav__link
-          link "Templates" to=/templates class=site-nav__link
+          link "01 Docs" to=/guia class=site-nav__link
+          link "02 Preview" to=/preview class=site-nav__link
+          link "03 IA" to=/ia class=site-nav__link
       row center class=site-header__tools
         btn "Buscar" type=button class=header-tool @click=setSearchOpen(!searchOpen)
-        row class=theme-switch role="group" aria-label="Tema de color"
-          btn "Claro" type=button class="theme-switch__btn theme-toggle theme-set-light"
-          btn "Oscuro" type=button class="theme-switch__btn theme-toggle theme-set-dark"
   if searchOpen
     col class=search-panel gap=8
       input search id=doc-search placeholder="Buscar en la documentación…"
       col class=search-panel__results
-        link "Instalación — build del CLI" to=/instalacion title="instalacion build cli make cordlang"
+        link "Instalación — CLI y preview ESM" to=/instalacion title="instalacion build cli make cordlang run esm"
         link "Guía — sintaxis estado rutas" to=/guia title="guia sintaxis state rutas props demos"
         link "Cheatsheet — referencia rápida" to=/cheatsheet title="cheatsheet referencia sintaxis"
-        link "Ejemplos — catálogo y demos" to=/ejemplos title="ejemplos demos counter fetch"
-        link "Templates — seeds cord init" to=/templates title="templates counter landing dashboard form docs-shell ui-kit init"
-        link "Mapa React — equivalencias" to=/react title="react mapa hooks jsx"
-        link "Para IA — vibecode tokens agentes" to=/ia title="ia agentes vibecode tokens contrato"
-        link "Roadmap — estado del lenguaje" to=/roadmap title="roadmap estado futuro"
+        link "Ejemplos — catálogo" to=/ejemplos title="ejemplos demos counter fetch"
+        link "Templates — seeds init" to=/templates title="templates counter landing dashboard form docs-shell ui-kit init"
+        link "Backends — Official ESM React Svelte Vue" to=/backends title="backends official experimental esm react svelte vue solid"
+        link "Preview — cordlang run ESM" to=/preview title="preview esm cordlang run hmr"
+        link "Mapa React" to=/react title="react mapa hooks jsx"
+        link "Mapa Svelte" to=/svelte title="svelte runes mapa"
+        link "Mapa Vue" to=/vue title="vue official mapa"
+        link "Runix — framework" to=/runix title="runix framework no backend"
+        link "Para IA — contrato agentes" to=/ia title="ia agentes vibecode tokens contrato"
+        link "Roadmap — Language 1.0 M11" to=/roadmap title="roadmap language 1.0 playground wasm"
       p "Sin resultados" class=search-empty id=doc-search-empty

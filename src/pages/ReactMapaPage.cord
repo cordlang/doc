@@ -5,11 +5,11 @@ use ../components/CodeSample
 section density=comfortable gap=32 class=docs-main
   p "Referencia / Mapa React" type=caption muted
   h1 "Mapa React" type=title class=brand-mark
-  p "Cordlang no es un subset de JSX: es una capa compacta que se compila a React (hooks, JSX, React Router)." type=body
+  p "Cordlang no es un subset de JSX: es una capa compacta que se compila a React (hooks, JSX, React Router). Official, al mismo nivel que Svelte y Vue." type=body
 
   col gap=16
     h2 "Componentes" size=xl bold
-    p "function Card({ title }) → def Card + props title, o archivo Card.cord"
+    p "function Card(title) → def Card + props title, o archivo Card.cord"
     p "Composición con children → anidar bajo el tag PascalCase + slot en el hijo"
     p "Fragment → fragment o varios roots en el body"
     p "key en listas → for x in xs key=x.id"
@@ -58,4 +58,5 @@ section density=comfortable gap=32 class=docs-main
 
   row between py=16 class=docs-pager
     link "← Templates" to=/templates
+    link "Siguiente: Svelte →" to=/svelte
     link "Siguiente: Para IA →" to=/ia

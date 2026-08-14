@@ -1,0 +1,41 @@
+# Tiers Official vs experimental — BACKENDS.md
+
+use ../components/CodeSample
+
+section density=comfortable gap=32 class=docs-main
+  p "Referencia / Backends" type=caption muted
+  h1 "Backends" type=title class=brand-mark
+  p "Fuente de verdad para destinos de compile. Si README o el CLI discrepan, manda docs/BACKENDS.md. Runix no es una fila de esta tabla." type=body
+
+  col gap=16
+    h2 "Tiers" size=xl bold
+    p "Official — esm / preview, react, svelte, vue. Contrato IA. Goldens + templates/counter --check."
+    p "Experimental / meta — solid, html legacy, email, pdf, next, sveltekit. Útiles, no el loop default."
+    p "Native (Flutter / SwiftUI / Compose) es experimental y no es un backend registrado del CLI."
+
+  col gap=16
+    h2 "CLI" size=xl bold
+    CodeSample title="tiers"
+      p "Official:   preview|esm, react, svelte, vue"
+      p "Meta:       solid, html, email, pdf, next, sveltekit"
+
+  col gap=16
+    h2 "Matriz Official" size=xl bold
+    p "state / props / if / for / events — sí en esm, react, svelte, vue"
+    p "routes / layouts / context — sí en los cuatro"
+    p "forms / actions — completo en react y svelte; parcial en esm y vue"
+    p "check / analyze — sí en esm, react, svelte; vue a nivel fuente"
+    p "presets icons/motion/charts — sí en react/svelte/vue; stub en preview ESM"
+
+  col gap=16
+    h2 "Meta wrappers (claims congelados)" size=xl bold
+    p "next — emit React SPA dentro de un shell App Router. No es RSC / SSR / file-routing."
+    p "sveltekit — emit Svelte SPA dentro de una page Kit. No es SSR/SSG/file-routing."
+
+  col gap=16
+    h2 "Freeze" size=xl bold
+    p "No se añaden backends nuevos al CLI hasta cerrar epics de WASM multi-file / registry. No se añade Runix como nombre de backend."
+
+  row between py=16 class=docs-pager
+    link "← Templates" to=/templates
+    link "Siguiente: Preview →" to=/preview

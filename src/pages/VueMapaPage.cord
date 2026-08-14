@@ -1,0 +1,39 @@
+# Mapa Cordlang ↔ Vue 3 Official
+
+use ../components/CodeSample
+
+section density=comfortable gap=32 class=docs-main
+  p "Mapas Official / Vue" type=caption muted
+  h1 "Mapa Vue" type=title class=brand-mark
+  p "Vue 3 es Official, al mismo nivel que React y Svelte para el loop de IA. Compila a SFC script setup + template + Vite + vue-router (hash). No es Nuxt." type=body
+
+  col gap=16
+    h2 "Uso" size=xl bold
+    CodeSample
+      p "cordlang run vue"
+      p "cd dist/vue && npm install && npm run dev"
+      p "cordlang run vue --check"
+      p "cordlang compile src/app.cord --backend vue"
+
+  col gap=16
+    h2 "Mapeo" size=xl bold
+    p "state n=0 → const n = ref(0) + setN"
+    p "props title= → defineProps"
+    p "computed x= → computed de Vue"
+    p "effect → watchEffect"
+    p "@click= → @click= en el template"
+    p "bind=x → v-model"
+    p "if / for → v-if / v-for"
+    p "route + layout/slot → vue-router + RouterView / slot"
+    p "context / provide / ctx → provide / inject"
+    p "link to= → router-link"
+
+  col gap=16
+    h2 "Qué no asumir" size=xl bold
+    p "No SSR, no file-based routing, no módulos Nuxt."
+    p "forms/actions son parciales frente a React/Svelte."
+    p "No edites dist/vue como fuente."
+
+  row between py=16 class=docs-pager
+    link "← Svelte" to=/svelte
+    link "Siguiente: Runix →" to=/runix

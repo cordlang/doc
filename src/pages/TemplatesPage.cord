@@ -25,7 +25,7 @@ section density=comfortable gap=32 class=docs-main
       p "cordlang init my-app --template counter"
       p "cordlang init my-landing --template landing"
       p "cordlang init panel --template dashboard"
-      p "cd my-app && cordlang check && cordlang run react"
+      p "cd my-app && cordlang check && cordlang run"
     p "También: cordlang init demo -t form-fetch. El CLI copia templates/id/ al destino."
     p "Alternativa manual: cp -r templates/landing my-landing." muted size=sm
 

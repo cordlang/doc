@@ -1,0 +1,33 @@
+# Runix — framework de producto, no un backend
+
+section density=comfortable gap=32 class=docs-main
+  p "Producto / Runix" type=caption muted
+  h1 "Runix" type=title class=brand-mark
+  p "Cordlang es el lenguaje. Runix es el framework web construido encima — SEO, runtime, deploy. No es otra fila en BACKENDS.md." type=body
+
+  col gap=16
+    h2 "Separación no negociable" size=xl bold
+    p "Cordlang — lenguaje intermedio + compilador. Quién escribe: agentes / vibecode. Dueño de sintaxis, IR, check/analyze, emit Official, playground WASM."
+    p "Runix — framework opinado. Quién envía apps. Dueño de routing/SSR/SEO/runtime/hosting. Repo de producto aparte (planificado)."
+    p "Los targets actuales (run, react, svelte, vue, meta Next/Kit) siguen siendo compile/preview, no el producto Runix."
+
+  col gap=16
+    h2 "Cómo se relacionan" size=xl bold
+    p "Humanos e IA escriben .cord."
+    p "cordlang check / analyze / compile baja a IR."
+    p "Official backends = interop y preview mientras Runix madura."
+    p "Runix = superficie web de producto."
+
+  col gap=16
+    h2 "Implicaciones" size=xl bold
+    p "Preferir trabajo de lenguaje / IR / DX / WASM playground frente a inventar un framework aquí."
+    p "No marketear Cordlang como reemplazo de Next/Vite/router — esa historia es de Runix."
+    p "No añadir Runix como --backend."
+
+  col gap=16
+    h2 "Estado" size=xl bold
+    p "Visión documentada. La implementación vive fuera del norte del lenguaje hasta que exista un track dedicado. Hasta entonces: escribe .cord y usa Official para preview/interop."
+
+  row between py=16 class=docs-pager
+    link "← Vue" to=/vue
+    link "Siguiente: Para IA →" to=/ia

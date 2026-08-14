@@ -1,0 +1,39 @@
+# ESM native preview — PREVIEW.md
+
+use ../components/CodeSample
+
+section density=comfortable gap=32 class=docs-main
+  p "Empezar / Preview ESM" type=caption muted
+  h1 "Preview ESM" type=title class=brand-mark
+  p "cordlang run es el preview Official. Cada .cord se compila por petición a un módulo ES real. Sin Node, sin npm, sin bundler." type=body
+
+  col gap=16
+    h2 "Uso" size=xl bold
+    CodeSample title="run"
+      p "cordlang init demo --template counter && cd demo"
+      p "cordlang run              # http://127.0.0.1:4173"
+      p "cordlang run --no-open"
+      p "cordlang run preview      # alias"
+      p "cordlang build esm        # export estático → dist/esm"
+      p "cordlang run html         # preview legacy de un solo HTML"
+      p "cordlang compile src/app.cord --backend esm"
+
+  col gap=16
+    h2 "Por qué el browser no parsea .cord" size=xl bold
+    p "Igual que no parsea .vue o .svelte nativos. El dev server intercepta *.cord y responde text/javascript con un ES module válido."
+    p "El shell carga /src/app.cord como type=module. Los import de otros .cord se resuelven igual. La entry se auto-monta en #app."
+
+  col gap=16
+    h2 "Qué sí / qué no" size=xl bold
+    p "Sí: multi-file use / route / layouts, state + setX, \#{expr}, if / for, soft update de hojas o reload completo."
+    p "No: paridad con presets lucide/framer/recharts, ni foreign npm. Para eso: run react|svelte|vue."
+    p "Overlay de errores de compile/runtime en el preview (file:line:col, hint, excerpt)."
+
+  col gap=16
+    h2 "HMR" size=xl bold
+    p "Hoja .cord → update suave (import bust). Entry, public o config → reload completo."
+    p "build esm escribe el mismo subset de runtime, sin cliente HMR."
+
+  row between py=16 class=docs-pager
+    link "← Backends" to=/backends
+    link "Siguiente: React →" to=/react

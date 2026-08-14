@@ -5,17 +5,17 @@ use ../components/CodeSample
 section density=comfortable gap=32 class=docs-main
   p "Empezar / Instalación" type=caption muted
   h1 "Instalación" type=title class=brand-mark
-  p "Cómo construir el CLI y arrancar un proyecto Cordlang (flujo pensado para vibecode e IA)." type=body
+  p "Construir el CLI y arrancar un proyecto. El preview default ya no necesita Node." type=body
 
   col gap=16
     h2 "Requisitos" size=xl bold
-    p "gcc (o MinGW en Windows) para compilar el compilador."
-    p "Node.js + npm solo si usas cordlang run react o cordlang run svelte."
-    p "En Linux/macOS: make o CMake. En Windows: build.bat."
+    p "gcc o clang (MinGW / CLANGARM64 en Windows) para compilar el compilador."
+    p "Node.js + npm solo si usas cordlang run react, svelte o vue."
+    p "Linux/macOS: make o CMake. Windows: build.bat."
 
   col gap=16
     h2 "Compilar el CLI" size=xl bold
-    p "Desde el repositorio del compilador (cordlang):"
+    p "Desde el repositorio del compilador (cordlang/cordlang):"
     CodeSample title="Linux / macOS"
       p "make"
       p "# o: cmake -B build && cmake --build build"
@@ -26,27 +26,37 @@ section density=comfortable gap=32 class=docs-main
   col gap=16
     h2 "Crear un proyecto" size=xl bold
     CodeSample
-      p "cordlang init my-app"
-      p "cd my-app"
+      p "cordlang init demo"
+      p "cd demo"
+      p "cordlang init demo --template counter"
     p "Genera cordlang.json, src/app.cord, layouts, pages y public/."
 
   col gap=16
-    h2 "Comandos útiles" size=xl bold
+    h2 "Comandos Official" size=xl bold
     CodeSample
-      p "cordlang run                 # preview HTML nativo (sin Node)"
-      p "cordlang run react           # genera dist/react (Vite + React)"
-      p "cordlang run svelte          # genera dist/svelte"
+      p "cordlang run                 # preview ESM nativo (sin Node)"
+      p "cordlang run --no-open       # mismo server, no abre browser"
+      p "cordlang run react           # dist/react · Vite + React"
+      p "cordlang run svelte          # dist/svelte · Vite + Svelte 5"
+      p "cordlang run vue             # dist/vue · Vite + Vue 3"
       p "cordlang run react --check   # npm install si hace falta + vite build"
-      p "cordlang run react --watch   # recompila al cambiar .cord"
-      p "cordlang check               # diagnósticos semánticos"
-      p "cordlang fmt                 # formatear .cord"
-      p "cordlang symbols             # listar componentes y rutas"
+      p "cordlang build esm           # export estático → dist/esm"
+      p "cordlang check --json        # diagnósticos para agentes"
+      p "cordlang analyze --json"
+      p "cordlang fmt"
+      p "cordlang symbols"
+
+  col gap=16
+    h2 "Legacy / experimental" size=xl bold
+    p "cordlang run html — preview HTML de un solo documento (legacy)."
+    p "cordlang run solid | email | pdf | next | sveltekit — no son el loop de IA."
 
   col gap=16
     h2 "Este sitio de docs" size=xl bold
-    p "Desde el directorio doc/ del workspace, apuntando al binario local:"
+    p "Desde el directorio doc/ del workspace:"
     CodeSample
       p "../cordlang/cordlang check"
+      p "../cordlang/cordlang run"
       p "../cordlang/cordlang run react"
 
   row between py=16 class=docs-pager

@@ -17,47 +17,30 @@ requestAnimationFrame(ensureSiteCssLast);
 setTimeout(ensureSiteCssLast, 50);
 setTimeout(ensureSiteCssLast, 300);
 
+const EDITORIAL = {
+  "--color-bg": "#050505",
+  "--color-surface": "#121212",
+  "--color-surface-2": "#121212",
+  "--color-surfaceMuted": "#0a0a0a",
+  "--color-text": "#eaeaea",
+  "--color-muted": "#858585",
+  "--color-border": "#2a2a2a",
+  "--color-primary": "#eaeaea",
+  "--color-accent": "#ffcc00",
+  "--color-on-primary": "#050505",
+  "--color-codebg": "#0a0a0a",
+  "--color-codefg": "#eaeaea",
+  "--signal-ink": "#ffcc00",
+  "--focus-ring": "#ffcc00",
+  "--selection-bg": "#ffcc00",
+  "--selection-fg": "#141414",
+  "--paper": "#050505",
+  "--ink": "#eaeaea",
+};
+
 const THEME_VARS = {
-  light: {
-    "--color-bg": "#f3f1ec",
-    "--color-surface": "#fffcf7",
-    "--color-surface-2": "#ebe7e0",
-    "--color-surfaceMuted": "#ebe7e0",
-    "--color-text": "#0c0f12",
-    "--color-muted": "#3a434f",
-    "--color-border": "#c4bdb0",
-    "--color-primary": "#0c0f12",
-    "--color-accent": "#3DFFB5",
-    "--color-on-primary": "#3DFFB5",
-    "--color-codebg": "#0c0f12",
-    "--color-codefg": "#d7e0dc",
-    "--signal-ink": "#0a6b52",
-    "--focus-ring": "#0a6b52",
-    "--selection-bg": "#3DFFB5",
-    "--selection-fg": "#0c0f12",
-    "--paper": "#f3f1ec",
-    "--ink": "#0c0f12",
-  },
-  dark: {
-    "--color-bg": "#0c0f12",
-    "--color-surface": "#14181e",
-    "--color-surface-2": "#1a2028",
-    "--color-surfaceMuted": "#1a2028",
-    "--color-text": "#eef2f0",
-    "--color-muted": "#a8b0b8",
-    "--color-border": "#2a323c",
-    "--color-primary": "#3DFFB5",
-    "--color-accent": "#3DFFB5",
-    "--color-on-primary": "#0c0f12",
-    "--color-codebg": "#080a0c",
-    "--color-codefg": "#d7e0dc",
-    "--signal-ink": "#3DFFB5",
-    "--focus-ring": "#3DFFB5",
-    "--selection-bg": "#3DFFB5",
-    "--selection-fg": "#0c0f12",
-    "--paper": "#0c0f12",
-    "--ink": "#0c0f12",
-  },
+  light: EDITORIAL,
+  dark: EDITORIAL,
 };
 
 function syncThemeSwitch(mode) {
@@ -88,15 +71,19 @@ function applyTheme(mode) {
 }
 
 function resolveInitialTheme() {
-  try {
-    const s = localStorage.getItem("cord-docs-theme");
-    if (s === "dark" || s === "light") return s;
-  } catch (_) {}
-  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    return "dark";
-  }
-  return "light";
+  return "dark";
 }
+
+function ensureEditorialFonts() {
+  if (document.querySelector("link[data-editorial-fonts]")) return;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.dataset.editorialFonts = "1";
+  link.href =
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap";
+  document.head.appendChild(link);
+}
+ensureEditorialFonts();
 
 (function initTheme() {
   applyTheme(resolveInitialTheme());

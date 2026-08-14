@@ -19,6 +19,8 @@ section density=comfortable gap=32 class=docs-main
     CodeSample title="CLI" text="cordlang compile examples/counter.cord --backend react"
       p "cordlang compile examples/counter.cord --backend react"
       p "cordlang compile examples/counter.cord --backend svelte"
+      p "cordlang compile examples/counter.cord --backend vue"
+      p "cordlang compile examples/counter.cord --backend esm"
       p "cordlang compile examples/counter.cord --ir"
 
   col gap=16

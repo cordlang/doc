@@ -1,4 +1,4 @@
-# Home — Signal Precision showcase (one composition)
+# Home — editorial docs
 
 use ../components/LiveCounter
 use ../components/CodeSample
@@ -9,12 +9,12 @@ col
       col flex-1 class=hero-copy
         motion fade
           stack gap=8 class=hero-copy__stack
-            p "Cordlang" class=hero-brand type=caption
-            h1 "UI para vibecode e IA. Menos tokens. Backends reales." class=hero-headline type=display
-            p "IR de UI para agentes: escribes .cord → check → React / Svelte / HTML." class=hero-lede type=body
+            p "Docs · Vol. 01" class=hero-brand type=caption
+            h1 "Una fuente. Todos los destinos Official." class=hero-headline type=display
+            p "Cordlang es el lenguaje. Escribes .cord denso, check es determinista, el emit baja a ESM, React, Svelte o Vue. Runix es el framework — no un backend más." class=hero-lede type=body
             row gap=12 class=hero-cta
               link "Leer la guía" to=/guia class=cta-primary
-              link "Instalación" to=/instalacion class=cta-ghost
+              link "Preview ESM" to=/preview class=cta-ghost
       col flex-1 class=live-preview elevate=2
         row class=live-preview__chrome gap=8
           span " " class=live-preview__dot
@@ -25,7 +25,7 @@ col
           LiveCounter label="Señal en vivo"
           CodeSample title="LiveCounter" text="state count=0 / span count / btn + @click=setCount(count + 1)"
             p "state count=0"
-            p "span \#{count} class=signal-meter__value"
+            p "span \#{count}"
             p "btn \"+\" @click=setCount(count + 1)"
 
   section density=comfortable md:py=48 py=36 px=24 class="section-band home-section"
@@ -36,60 +36,59 @@ col
       row gap=32 class=home-glance
         col flex-1 gap=8 class=home-glance__item
           p "Qué es" class=home-glance__label type=caption
-          p "Lenguaje intermedio de UI. Fuentes densas en .cord; no es otro framework (sin Vite, router ni bundler propios)." class=home-glance__body type=body
+          p "Lenguaje / IR de UI. Fuentes densas en .cord. No es un framework: no trae Vite, router ni hosting propios." class=home-glance__body type=body
         col flex-1 gap=8 class=home-glance__item
           p "Qué hace" class=home-glance__label type=caption
-          p "Superficie mínima para vibecode + check / analyze deterministas + emit a backends reales. Sin LLM en compile." class=home-glance__body type=body
+          p "Prompt → .cord → check → IR → Official emit. compile no llama a un LLM." class=home-glance__body type=body
         col flex-1 gap=8 class=home-glance__item
           p "Qué no es" class=home-glance__label type=caption
-          p "No reemplaza React ni Svelte. No es JSX acortado. No es host TypeScript: los tipos en props son contrato de check." class=home-glance__body type=body
+          p "No reemplaza React, Svelte o Vue. No es Runix. Runix es el framework de producto, aparte." class=home-glance__body type=body
 
   section density=comfortable md:py=48 py=36 px=24 class="section-band home-section"
     col class=home-targets-wrap
       stack density=comfortable gap=10 class=home-targets__intro
-        h2 "A qué convierte" class=section-title type=title
-        p "Un mismo src/**/*.cord. React emite .jsx (JavaScript), no TSX." class=section-lede type=body
-        p "React = JSX, no TSX." class=home-targets__note type=caption
+        h2 "A qué emite" class=section-title type=title
+        p "Un mismo src/**/*.cord. Tiers: BACKENDS.md manda." class=section-lede type=body
       col class=home-targets
         row class="home-targets__row home-targets__head" gap=16
           p "Destino" class=home-targets__cell type=caption
-          p "Estado" class=home-targets__cell type=caption
+          p "Tier" class=home-targets__cell type=caption
           p "Qué genera" class=home-targets__cell type=caption
         row class=home-targets__row gap=16
+          p "ESM / preview" class=home-targets__cell type=body
+          p "Official" class=home-targets__status type=caption
+          p "cordlang run — módulos ES nativos, sin Node" class=home-targets__cell type=body
+        row class=home-targets__row gap=16
           p "React" class=home-targets__cell type=body
-          p "principal" class=home-targets__status type=caption
-          p "App Vite + módulos .jsx" class=home-targets__cell type=body
+          p "Official" class=home-targets__status type=caption
+          p "Vite + .jsx + goldens en CI" class=home-targets__cell type=body
         row class=home-targets__row gap=16
-          p "Svelte" class=home-targets__cell type=body
-          p "principal" class=home-targets__status type=caption
-          p "App Vite + .svelte" class=home-targets__cell type=body
+          p "Svelte 5" class=home-targets__cell type=body
+          p "Official" class=home-targets__status type=caption
+          p "Vite + runes + goldens en CI" class=home-targets__cell type=body
         row class=home-targets__row gap=16
-          p "HTML" class=home-targets__cell type=body
-          p "principal" class=home-targets__status type=caption
-          p "Preview nativo en el CLI (cordlang run)" class=home-targets__cell type=body
+          p "Vue 3" class=home-targets__cell type=body
+          p "Official" class=home-targets__status type=caption
+          p "Vite + Vue 3 + goldens en CI" class=home-targets__cell type=body
         row class=home-targets__row gap=16
-          p "Vue / Solid" class=home-targets__cell type=body
+          p "Solid" class=home-targets__cell type=body
           p "experimental" class="home-targets__status home-targets__status--exp" type=caption
-          p "Scaffolds SPA" class=home-targets__cell type=body
-        row class=home-targets__row gap=16
-          p "Email / PDF" class=home-targets__cell type=body
-          p "experimental" class="home-targets__status home-targets__status--exp" type=caption
-          p "HTML estático" class=home-targets__cell type=body
+          p "Scaffold SPA, soft smoke" class=home-targets__cell type=body
         row class=home-targets__row gap=16
           p "Next / SvelteKit" class=home-targets__cell type=body
           p "meta" class="home-targets__status home-targets__status--meta" type=caption
-          p "Wrap del emit React / Svelte" class=home-targets__cell type=body
+          p "Wrap SPA. No RSC / no SSR completo." class=home-targets__cell type=body
 
   section density=comfortable md:py=56 py=40 px=24 class="section-band home-section home-band"
     row gap=40 class=home-band__inner
       col flex-1 gap=14 class=home-band__copy
         p "Lenguaje" class=home-band__eyebrow type=caption
         h2 "Denso a propósito: menos tokens por UI." class=home-band__title type=title
-        p "Superficie mínima para vibecode: estado, rutas y composición en un idioma barato de generar y revisar." class=home-band__lede type=body
+        p "Indent + attrs + \#{expr} + @click. check verifica. compile no improvisa." class=home-band__lede type=body
         col gap=6 class=home-band__list
           p "state · props · computed · if / for · bind" class=home-feature__line type=body
           p "route · layout · slot · theme · fetch" class=home-feature__line type=body
-          p "Loops agente → check → fix" class=home-feature__line type=body
+          p "Language 1.0 congelado · CLI en 0.0.x" class=home-feature__line type=body
         link "Abrir la guía" to=/guia class=home-features__link
       col flex-1 class=home-band__media
         col class="feature-frame feature-frame--lang" aria-hidden=true
@@ -99,31 +98,29 @@ col
     row gap=40 class=home-band__inner
       col flex-1 class=home-band__media
         col class="feature-frame feature-frame--backends" aria-hidden=true
-          p "preview · backends" class=feature-frame__label type=caption
+          p "preview · official" class=feature-frame__label type=caption
       col flex-1 gap=14 class=home-band__copy
-        p "Backends" class=home-band__eyebrow type=caption
-        h2 "Principal primero. El resto es experimental." class=home-band__title type=title
-        p "El contrato IA es React, Svelte y HTML preview. Vue, Solid, email, PDF y meta Next/Kit existen, pero no son el norte." class=home-band__lede type=body
+        p "Official" class=home-band__eyebrow type=caption
+        h2 "ESM, React, Svelte, Vue. El resto es experimental." class=home-band__title type=title
+        p "Vue ya no es candidato: es Official. Solid, email, PDF, html legacy y meta Next/Kit no son el loop de IA." class=home-band__lede type=body
         col gap=6 class=home-band__list
-          p "Contrato default: React · Svelte · HTML" class=home-feature__line type=body
-          p "Detalle de emit en la matriz de arriba" class=home-feature__line type=body
-        link "Ver roadmap" to=/roadmap class=home-features__link
+          p "Preview default: cordlang run (ESM, sin Node)" class=home-feature__line type=body
+          p "Interop: run react | svelte | vue" class=home-feature__line type=body
+        link "Ver backends" to=/backends class=home-features__link
 
   section density=comfortable md:py=56 py=40 px=24 class="section-band home-section home-band"
     row gap=40 class=home-band__inner
       col flex-1 gap=14 class=home-band__copy
-        p "Plantillas" class=home-band__eyebrow type=caption
-        h2 "Arranca con seeds reales." class=home-band__title type=title
-        p "Plantillas escritas en .cord — no ports de themes React. Se copian con init --template o cordlang add." class=home-band__lede type=body
+        p "Runix" class=home-band__eyebrow type=caption
+        h2 "El framework no vive en este CLI." class=home-band__title type=title
+        p "Runix es el producto web (SEO, runtime, deploy) encima de Cordlang. No es un --backend." class=home-band__lede type=body
         col gap=6 class=home-band__list
-          p "counter — state mínimo" class=home-feature__line type=body
-          p "landing · dashboard · form-fetch" class=home-feature__line type=body
-          p "docs-shell — germen de este sitio" class=home-feature__line type=body
-          p "ui-kit vía cordlang add" class=home-feature__line type=body
-        link "Ver templates" to=/templates class=home-features__link
+          p "Cordlang = lenguaje + IR + emit" class=home-feature__line type=body
+          p "Runix = framework de producto, repo aparte" class=home-feature__line type=body
+        link "Qué es Runix" to=/runix class=home-features__link
       col flex-1 class=home-band__media
         col class="feature-frame feature-frame--templates" aria-hidden=true
-          p "preview · templates" class=feature-frame__label type=caption
+          p "preview · runix" class=feature-frame__label type=caption
 
   section density=comfortable md:py=56 py=40 px=24 class="section-band home-section home-band home-band--flip"
     row gap=40 class=home-band__inner
@@ -133,11 +130,10 @@ col
       col flex-1 gap=14 class=home-band__copy
         p "DX e IA" class=home-band__eyebrow type=caption
         h2 "Vibecode con freno: check, no LLM en compile." class=home-band__title type=title
-        p "Vite y npm siguen; la fuente de verdad es .cord. check / analyze atrapan alucinaciones sin llamar a un modelo." class=home-band__lede type=body
+        p "Si otra nota prioriza amplitud de backends, gana AI_CONTEXT.md. check --json para el loop del agente." class=home-band__lede type=body
         col gap=6 class=home-band__list
-          p "check --json para loops de agentes" class=home-feature__line type=body
-          p "Contrato en Para IA + skills write-cord" class=home-feature__line type=body
-          p "Sin LLM dentro de cordlang compile" class=home-feature__line type=body
+          p "check --json · analyze · ai doctor" class=home-feature__line type=body
+          p "skills write-cord / fix-cord-check" class=home-feature__line type=body
         row gap=16 class=home-features__links
           link "Para IA" to=/ia class=home-features__link
           link "Roadmap" to=/roadmap class=home-features__link
@@ -145,23 +141,23 @@ col
   section density=comfortable md:py=48 py=40 px=24 class="section-band home-section home-section--measure"
     stack density=comfortable gap=8
       h2 "Preguntas frecuentes" class=section-title type=title
-      p "Detalles prácticos antes de instalar." class=section-lede type=body
+      p "Hechos actuales del repo docs/." class=section-lede type=body
     col class=faq
       details class=faq-item
+        summary "¿Cordlang es un framework?" class=faq-q
+        p "No. Es el lenguaje. El framework de producto es Runix, fuera de este CLI." class=faq-a type=body
+      details class=faq-item
+        summary "¿Cuáles son los destinos Official?" class=faq-q
+        p "ESM preview (cordlang run), React, Svelte 5 y Vue 3. Solid, email, PDF, html legacy, Next y SvelteKit son experimental o meta." class=faq-a type=body
+      details class=faq-item
         summary "¿React emite JSX o TSX?" class=faq-q
-        p "JSX (.jsx) en JavaScript. No hay emit TSX/TypeScript como host. Los props tipados en .cord (string, number, boolean) son contrato de check; el codegen sigue siendo JS." class=faq-a type=body
+        p "JSX (.jsx). Los tipos en props son contrato de check, no TypeScript host." class=faq-a type=body
       details class=faq-item
-        summary "¿Reemplaza a React o Svelte?" class=faq-q
-        p "No. Compila hacia ellos. Mantienes Vite, router y npm; la fuente corta y chequeable es .cord." class=faq-a type=body
+        summary "¿Cómo previewo sin Node?" class=faq-q
+        p "cordlang run. Cada .cord se sirve como módulo ES. Para HTML legacy: cordlang run html." class=faq-a type=body
       details class=faq-item
-        summary "¿Qué backends son el camino principal?" class=faq-q
-        p "React, Svelte y HTML preview (contrato IA). Vue, Solid, email, PDF y meta Next/SvelteKit son experimental o wrap." class=faq-a type=body
+        summary "¿Vue sigue siendo experimental?" class=faq-q
+        p "No. Vue 3 es Official: goldens y templates/counter --check en CI." class=faq-a type=body
       details class=faq-item
-        summary "¿Sirve para agentes e IA?" class=faq-q
-        p "Sí: ese es el foco. Menos tokens que JSX, check determinista y contrato en Para IA para loops generación → check → fix." class=faq-a type=body
-      details class=faq-item
-        summary "¿Cómo empiezo en local?" class=faq-q
-        p "Compila el CLI con make, luego cordlang init y cordlang run react. El detalle está en Instalación y en la Guía." class=faq-a type=body
-      details class=faq-item
-        summary "¿Hay plantillas listas?" class=faq-q
-        p "Sí: counter, landing, dashboard, form-fetch, docs-shell y ui-kit vía cordlang init --template." class=faq-a type=body
+        summary "¿Language 1.0 ya está?" class=faq-q
+        p "Sí: la superficie del lenguaje está congelada. El CLI sigue en línea 0.0.x." class=faq-a type=body

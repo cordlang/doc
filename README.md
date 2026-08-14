@@ -5,14 +5,15 @@ Todo el contenido visible está en español; la fuente de verdad es `src/**/*.co
 
 **Posicionamiento (manda sobre otras lecturas):** Cordlang es un **IR de UI para vibecode e IA** — fuentes densas, **menos tokens** que JSX, `check` determinista, sin LLM en `compile`. Si alguna página o doc hermano prioriza “otro framework” o amplitud de backends, gana este contrato. Contrato agentes: ruta `/ia` y `../cordlang/docs/AI_CONTEXT.md`.
 
-Dirección visual: **Signal Precision** (tinta + acento `#3DFFB5`, tipografías Syne / IBM Plex). Atmósfera y motion en `public/site.css` + helpers en `public/site.js`.
+Dirección visual: **editorial** del sitio marketing (void `#050505`, paper `#eaeaea`, Space Grotesk / IBM Plex Mono, grid 1px). El contenido se alinea con `../cordlang/docs/` (Official: ESM / React / Svelte / Vue; Runix = framework, no backend).
 
 ## Notas de backends (2026)
 
-**Contrato default (loop IA):** React / Svelte / HTML preview.  
-Además, el CLI emite **Vue 3**, **Solid**, **email**, **PDF**, y meta **Next** / **SvelteKit** como destinos **experimentales** — útiles, pero **no** el norte de producto ni el contrato IA. Detalle en `../cordlang/docs/`.
+**Official (loop IA):** ESM preview (`cordlang run`), React, Svelte 5, Vue 3.  
+**Experimental / meta:** Solid, html legacy, email, PDF, Next, SvelteKit.  
+**Runix** es el framework de producto, fuera de este CLI. Detalle en `../cordlang/docs/BACKENDS.md` y `RUNIX.md`.
 
-Playground WASM: stub (`PLAYGROUND.md`) — aplazado respecto al loop IA.
+Playground WASM: M11 activo (MVP single-buffer + artefacto CI).
 
 ## Requisitos
 
@@ -50,12 +51,17 @@ cordlang.json
 | `/` | Inicio (showcase) |
 | `/instalacion` | Instalación |
 | `/guia` | Guía práctica (+ demos) |
+| `/preview` | Preview ESM (`cordlang run`) |
 | `/cheatsheet` | Cheatsheet |
 | `/ejemplos` | Catálogo + demos vivas |
 | `/templates` | Templates Cord (`init --template`) |
+| `/backends` | Tiers Official / experimental |
 | `/react` | Mapa Cordlang ↔ React |
+| `/svelte` | Mapa Cordlang ↔ Svelte 5 |
+| `/vue` | Mapa Cordlang ↔ Vue 3 |
+| `/runix` | Framework de producto |
 | `/ia` | Contrato para modelos / agentes |
-| `/roadmap` | Roadmap resumido |
+| `/roadmap` | Roadmap (Language 1.0 / M11) |
 
 ## Comandos
 

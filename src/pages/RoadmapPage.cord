@@ -1,58 +1,48 @@
-# Roadmap — estado y visión
+# Roadmap — estado actual del repo docs/
 
 section density=comfortable gap=32 class=docs-main
-  p "Más / Roadmap" type=caption muted
+  p "Producto / Roadmap" type=caption muted
   h1 "Roadmap" type=title class=brand-mark
-  p "Norte: IR para vibecode e IA (ahorro de tokens). Detalle en cordlang/docs/ROADMAP.md — si choca con ‘otro framework’, gana el contrato IA." type=body
+  p "IR para IA, no otro framework. Detalle en cordlang/docs/ROADMAP.md. Si choca con clonar Next, ganan este contrato + AI_CONTEXT + RUNIX." type=body
 
   col gap=16
-    h2 "Visión" size=xl bold
-    p "Optimizado para agentes: .cord denso → check / analyze → IR → backends."
-    p "React → dist/react (Vite + React Router) — contrato default"
-    p "Svelte 5 → dist/svelte (Vite + runes) — contrato default"
-    p "HTML → preview nativo en el CLI"
-    p "Meta / experimental (no foco IA): Vue, Solid, email, PDF, Next, SvelteKit"
-    p "Futuro: playground WASM, registry remoto, native Flutter — detrás del loop IA"
+    h2 "En una mirada" size=xl bold
+    p "Lenguaje — 1.0 congelado (SPEC.md)."
+    p "Loop IA — base lista: .cord → check / analyze → preview o scaffold."
+    p "Targets Official — ESM preview, React, Svelte, Vue."
+    p "Calidad — goldens, regresiones, ASAN, templates/counter --check."
+    p "M11 Playground WASM — activo: MVP single-buffer, CI + artefacto; falta multi-file."
+    p "Runix — fuera de este CLI. Framework web separado."
+
+  col gap=16
+    h2 "Ahora" size=xl bold
+    p "Cerrar M11. No abrir nuevos backends. No convertir Runix en un flag de cordlang."
 
   col gap=16
     h2 "Ya funciona" size=xl bold
-    p "Sintaxis indentada, tags, attrs, eventos @"
-    p "Componentes def / body-only por archivo"
-    p "props / state / computed"
-    p "if / else / for + key="
-    p "Interpolación \#{expr}"
-    p "Módulos use / import / rutas por path"
-    p "layout + slot"
-    p "route (SPA)"
-    p "theme tokens → CSS vars"
-    p "fetch, forms action, context"
-    p "DX IA: check --json, analyze, ai context|doctor, skills"
-    p "Backends React, Svelte + Vue/Solid (scaffolds Vite)"
-    p "Email HTML / PDF y meta Next / Kit (no contrato IA default)"
-    p "cordlang init --template · cordlang add (paquetes locales)"
+    p "Sintaxis indentada, tags, attrs, @event, \#{expr}"
+    p "def / body-only · props / state / computed · if / for"
+    p "use / route / layout / slot · theme · fetch · forms · context"
+    p "DX: check --json, analyze, ai context|doctor, skills, LSP mínimo"
+    p "Official: cordlang run (ESM), run react|svelte|vue"
+    p "Experimental/meta: solid, html legacy, email, pdf, next, sveltekit"
+    p "init --template · cordlang add (paquetes locales)"
 
   col gap=16
     h2 "Éxito de producto" size=xl bold
-    p "Un monorepo de app en Cordlang puede:"
-    p "cordlang run — preview instantáneo"
-    p "cordlang run react — app React lista para producción"
-    p "cordlang run svelte — app Svelte lista para producción"
-    p "con el mismo src/**/*.cord y sin reescribir la UI."
+    p "Un mismo src/**/*.cord puede:"
+    p "cordlang run — preview ESM instantáneo"
+    p "cordlang run react | svelte | vue — scaffolds Official"
+    p "sin reescribir la UI. El framework de producto (SEO/deploy) es Runix."
 
   col gap=16
-    h2 "Próximos frentes (alto nivel)" size=xl bold
-    p "Mapa Svelte dedicado — pendiente (hoy el foco del sitio es React)"
-    p "Paridad de features entre backends"
-    p "Playground WASM en el navegador (hoy: stub + CLI)"
+    h2 "Próximos frentes" size=xl bold
+    p "M11 multi-file WASM en el playground"
+    p "Loop IA residual: traps check + LSP + preview honesto"
+    p "Paridad de forms entre Official"
     p "Registry remoto de paquetes .cord"
-    p "Native experimental (Flutter / SwiftUI / Compose) — ver cordlang/docs/NATIVE.md"
-    p "Loop IA residual: traps check + LSP + preview honest (prioridad sobre más backends)"
-    p "Docs y skills densos para IA — menos tokens de contexto"
+    p "Native experimental (Flutter / SwiftUI / Compose) — NATIVE.md"
     p "No tomes el roadmap como garantía de fechas."
-
-  col gap=16
-    h2 "Este sitio" size=xl bold
-    p "Docs en español como app Cordlang — dogfood del compilador y del contrato vibecode/IA."
 
   row between py=16 class=docs-pager
     link "← Para IA" to=/ia

@@ -1,17 +1,24 @@
-# Sidebar navigation — NavLink emits aria-current
+# Sidebar navigation
 
 col gap=24 density=comfortable
   col gap=8
     p "Empezar" type=caption bold muted
     link "Instalación" to=/instalacion
     link "Guía" to=/guia
+    link "Preview ESM" to=/preview
   col gap=8
     p "Referencia" type=caption bold muted
     link "Cheatsheet" to=/cheatsheet
     link "Ejemplos" to=/ejemplos
     link "Templates" to=/templates
-    link "Mapa React" to=/react
+    link "Backends" to=/backends
   col gap=8
-    p "Más" type=caption bold muted
+    p "Mapas Official" type=caption bold muted
+    link "React" to=/react
+    link "Svelte" to=/svelte
+    link "Vue" to=/vue
+  col gap=8
+    p "Producto" type=caption bold muted
+    link "Runix" to=/runix
     link "Para IA" to=/ia
     link "Roadmap" to=/roadmap
